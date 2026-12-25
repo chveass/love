@@ -21,229 +21,229 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 canvas:active{cursor:grabbing}
 .panel{position:absolute;left:0;right:0;bottom:0;height:36%;display:flex;flex-direction:column;
   padding:0 max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none}
-.ust{display:flex;justify-content:space-between;align-items:center;flex:none;height:44px;font-size:14px;color:#f1eeea}
-.ust button{font:inherit;font-size:12px;color:#8d8790;background:none;border:0;height:44px;padding:0 0 0 24px;cursor:pointer;pointer-events:auto;transition:color .2s}
-.ust button:hover{color:#f1eeea}
-.ust button:focus-visible{outline:1px solid #f2a3bd;outline-offset:-6px}
-.kod{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+.upper{display:flex;justify-content:space-between;align-items:center;flex:none;height:44px;font-size:14px;color:#f1eeea}
+.upper button{font:inherit;font-size:12px;color:#8d8790;background:none;border:0;height:44px;padding:0 0 0 24px;cursor:pointer;pointer-events:auto;transition:color .2s}
+.upper button:hover{color:#f1eeea}
+.upper button:focus-visible{outline:1px solid #f2a3bd;outline-offset:-6px}
+.code{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
   -webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
-.satir{display:grid;grid-template-columns:4ch 1fr;column-gap:2ch;flex:none}
-.satir>i{font-style:normal;color:#55525a;text-align:right}
-.satir>span{white-space:pre-wrap;overflow-wrap:anywhere}
+.line{display:grid;grid-template-columns:4ch 1fr;column-gap:2ch;flex:none}
+.line>i{font-style:normal;color:#55525a;text-align:right}
+.line>span{white-space:pre-wrap;overflow-wrap:anywhere}
 .k{color:#e8647f}.n{color:#e7cf98}.f{color:#7fb4ee}.s{color:#c9b98f}.y{color:#7b7580}.p{color:#99949c}
-.imlec{display:inline-block;width:.55em;height:1.15em;margin-left:1px;background:#f1eeea;vertical-align:-.22em}
-.ust div{display:flex}
+.caret{display:inline-block;width:.55em;height:1.15em;margin-left:1px;background:#f1eeea;vertical-align:-.22em}
+.upper div{display:flex}
 .panel{opacity:0;visibility:hidden;transition:opacity 1.2s .5s,visibility 0s .5s}
-.acik .panel{opacity:1;visibility:visible}
-#giris{position:absolute;inset:0;width:100%;border:0;background:none;color:#f1eeea;font:inherit;font-size:clamp(16px,1.15vw,20px);line-height:1.6;
+.opened .panel{opacity:1;visibility:visible}
+#intro{position:absolute;inset:0;width:100%;border:0;background:none;color:#f1eeea;font:inherit;font-size:clamp(16px,1.15vw,20px);line-height:1.6;
   display:flex;justify-content:center;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .5s,visibility 0s .5s}
-#giris .imlec{margin-left:.35em;margin-top:.22em;animation:yanson 1.1s steps(1) infinite}
-#giris:focus{outline:none}
-#giris:focus-visible span{outline:1px solid #f2a3bd;outline-offset:10px}
-.acik #giris{opacity:0;visibility:hidden}
-@keyframes yanson{50%{opacity:0}}
-.yok{position:absolute;inset:0 0 36%;display:grid;place-items:center;font-size:14px;padding:24px;text-align:center}
-.yok[hidden]{display:none}
+#intro .caret{margin-left:.35em;margin-top:.22em;animation:blink 1.1s steps(1) infinite}
+#intro:focus{outline:none}
+#intro:focus-visible span{outline:1px solid #f2a3bd;outline-offset:10px}
+.opened #intro{opacity:0;visibility:hidden}
+@keyframes blink{50%{opacity:0}}
+.fallback{position:absolute;inset:0 0 36%;display:grid;place-items:center;font-size:14px;padding:24px;text-align:center}
+.fallback[hidden]{display:none}
 @media (min-aspect-ratio:11/10){
   body{font-size:clamp(11px,.72vw,14px)}
-  .ust{justify-content:flex-start;gap:4px;font-size:1.3em}
+  .upper{justify-content:flex-start;gap:4px;font-size:1.3em}
   .panel{right:auto;width:min(620px,31vw);height:41%;padding-left:max(32px,env(safe-area-inset-left));padding-bottom:max(28px,env(safe-area-inset-bottom));padding-right:0}
 }
 @media (min-aspect-ratio:11/10) and (max-height:520px){
   body{font-size:9px}
   .panel{padding-left:max(18px,env(safe-area-inset-left));padding-bottom:12px}
-  .ust{height:36px}
+  .upper{height:36px}
 }
 </style>
 </head>
 <body>
 <h1>Rüya</h1>
-<canvas id="sahne" role="img" aria-label="Harflerden örülmüş, dönen üç boyutlu bir lotus buketi. Mavi bir kelebek çevresinde uçuyor, arkada Rüya yazıyor."></canvas>
-<button type="button" id="giris"><span>rüya, dokun</span><b class="imlec"></b></button>
-<p class="yok" hidden>Bu tarayıcı 3D sahneyi açamıyor. Chrome ya da Safari ile dene.</p>
+<canvas id="scene" role="img" aria-label="Harflerden örülmüş, dönen üç boyutlu bir lotus buketi. Mavi bir kelebek çevresinde uçuyor, arkada Rüya yazıyor."></canvas>
+<button type="button" id="intro"><span>rüya, dokun</span><b class="caret"></b></button>
+<p class="fallback" hidden>Bu tarayıcı 3D sahneyi açamıyor. Chrome ya da Safari ile dene.</p>
 <section class="panel">
-  <div class="ust"><span>rüya için</span><div><button type="button" id="bastan">baştan</button></div></div>
-  <div class="kod" aria-hidden="true"></div>
+  <div class="upper"><span>rüya için</span><div><button type="button" id="replay">baştan</button></div></div>
+  <div class="code" aria-hidden="true"></div>
 </section>
-<script id="kaynak">
+<script id="source">
 'use strict';
-// Rüya için bir lotus buketi.
-// Aşağıda yazılan kod, yukarıda açan buketin kendisidir.
+// A lotus bouquet for Rüya.
+// The code being typed below is the bouquet blooming above.
 
 const TAU = Math.PI * 2;
-const ALTIN = Math.PI * (3 - Math.sqrt(5));
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const { sin, cos, abs, min, max, pow, exp, floor, round, sqrt, hypot } = Math;
 
-const kis = (x, a = 0, b = 1) => min(b, max(a, x));
-const ara = (a, b, k) => a + (b - a) * k;
-const yum = (a, b, x) => { x = kis((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-const top3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
-const fark = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const nokta = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const capraz = (a, b) => [
+const clamp = (x, a = 0, b = 1) => min(b, max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const addScaled = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const subtract = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [
   a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const birim = a => { const l = hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const unit = a => { const l = hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
-let tohum = 0x52555941; // "RUYA"
-function zar() {
-  tohum = (tohum + 0x6D2B79F5) | 0;
-  let t = Math.imul(tohum ^ (tohum >>> 15), 1 | tohum);
+let seed = 0x52555941; // "RUYA"
+function rnd() {
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-const arasi = (a, b) => a + (b - a) * zar();
+const between = (a, b) => a + (b - a) * rnd();
 
-// Her malzeme kendi kelimesiyle örülür.
-const KELIME = ['', 'rüya', 'lotus', 'yaprak', 'kurdele', 'rüya', 'kelebek', 'rüya'];
-const TAC = 1, KAGIT = 2, YAPRAK = 3, KURDELE = 4, CICEKOZU = 5, KANAT = 6, ISIM = 7;
+// Every material is woven from its own word.
+const WORDS = ['', 'rüya', 'lotus', 'leaf', 'ribbon', 'rüya', 'butterfly', 'rüya'];
+const PETAL_M = 1, PAPER_M = 2, LEAF_M = 3, RIBBON_M = 4, HEART_M = 5, WING_M = 6, NAME_M = 7;
 
-// Açılış zamanları: önce kâğıt, sonra lotuslar.
-const ACILIS = { etek: 0.85, bag: 1.2, kurdele: 1.15, kose: 2.05, bitis: 4.6 };
-const HIZ = 0.86;
+// Opening times: first the paper, then the lotuses.
+const TIMING = { skirt: 0.85, tie: 1.2, ribbon: 1.15, corner: 2.05, done: 4.6 };
+const SPEED = 0.86;
 
-// ---------------------------------------------------------------- buket
+// ---------------------------------------------------------------- bouquet
 
-const MERKEZ = [0, 1.92, 0];
-const yon = (yukselti, a) =>
-  [cos(yukselti) * sin(a), sin(yukselti), cos(yukselti) * cos(a)];
+const DOME_CENTER = [0, 1.92, 0];
+const direction = (elevation, a) =>
+  [cos(elevation) * sin(a), sin(elevation), cos(elevation) * cos(a)];
 
-function buketiDiz() {
-  const lotus = [], tomurcuk = [], kapsul = [], nilufer = [];
-  const ekle = (dizi, y, a, uzak, boy, ek) => {
-    const eksen = yon(y, a);
-    dizi.push({ eksen, a, boy, yer: top3(MERKEZ, eksen, uzak), ...ek });
+function arrangeBouquet() {
+  const lotus = [], buds = [], pods = [], leaves = [];
+  const add = (list, y, a, distance, extent, extra) => {
+    const axis = direction(y, a);
+    list.push({ axis, a, extent, spot: addScaled(DOME_CENTER, axis, distance), ...extra });
   };
-  // tepe
-  ekle(lotus, 1.40, 0.6, 1.02, 0.86, { tur: 0, dogum: 2.42 });
-  // kameranın yaklaştığı beş lotus
+  // crown
+  add(lotus, 1.40, 0.6, 1.02, 0.86, { kind: 0, birth: 2.42 });
+  // five lotuses the camera moves in on
   for (let k = 0; k < 5; k++) {
-    ekle(lotus, 0.74 + 0.05 * sin(k * 2.4), k * TAU / 5, 1.04, 0.84,
-      { tur: k === 1 || k === 3 ? 1 : 0, dogum: 2.22 + 0.06 * k, yakin: true });
+    add(lotus, 0.74 + 0.05 * sin(k * 2.4), k * TAU / 5, 1.04, 0.84,
+      { kind: k === 1 || k === 3 ? 1 : 0, birth: 2.22 + 0.06 * k, close: true });
   }
-  // kâğıda yaslanan yedi lotus
+  // seven lotuses leaning on the paper
   for (let k = 0; k < 7; k++) {
-    ekle(lotus, 0.10 + 0.07 * sin(k * 2.1), (k + 0.42) * TAU / 7, 1.08, 0.68,
-      { tur: k % 2, dogum: 2.06 + 0.04 * k });
+    add(lotus, 0.10 + 0.07 * sin(k * 2.1), (k + 0.42) * TAU / 7, 1.08, 0.68,
+      { kind: k % 2, birth: 2.06 + 0.04 * k });
   }
-  // aralara: lotuslardan en uzak boşluğu bul, oraya yerleş
-  const dolu = lotus.map(l => l.eksen);
-  const bosluk = (alt, ust, kaydet) => {
-    let iyi = null, enUzak = -2;
+  // in between: find the gap farthest from every lotus and settle there
+  const taken = lotus.map(l => l.axis);
+  const gap = (lower, upper, keep) => {
+    let best = null, farthest = -2;
     for (let k = 0; k < 90; k++) {
-      const y = arasi(alt, ust), a = arasi(0, TAU), e = yon(y, a);
-      const d = -max(...dolu.map(q => nokta(q, e)));
-      if (d > enUzak) { enUzak = d; iyi = [y, a, e]; }
+      const y = between(lower, upper), a = between(0, TAU), e = direction(y, a);
+      const d = -max(...taken.map(q => dot(q, e)));
+      if (d > farthest) { farthest = d; best = [y, a, e]; }
     }
-    if (kaydet) dolu.push(iyi[2]);
-    return [...iyi, Math.acos(-enUzak)];
+    if (keep) taken.push(best[2]);
+    return [...best, Math.acos(-farthest)];
   };
   for (let k = 0; k < 9; k++) {
-    const [y, a, , yer] = bosluk(0.28, 1.2, true);
-    if (yer < 0.44) break;
-    ekle(tomurcuk, y, a, 1.24, arasi(0.42, 0.52), { dogum: 2.55 + 0.05 * k });
+    const [y, a, , spot] = gap(0.28, 1.2, true);
+    if (spot < 0.44) break;
+    add(buds, y, a, 1.24, between(0.42, 0.52), { birth: 2.55 + 0.05 * k });
   }
   for (let k = 0; k < 6; k++) {
-    const [y, a, , yer] = bosluk(0.25, 1.15, true);
-    if (yer < 0.50) break;
-    ekle(kapsul, y, a, 1.24, arasi(0.17, 0.21), { dogum: 2.6 + 0.05 * k });
+    const [y, a, , spot] = gap(0.25, 1.15, true);
+    if (spot < 0.50) break;
+    add(pods, y, a, 1.24, between(0.17, 0.21), { birth: 2.6 + 0.05 * k });
   }
-  dolu.length = lotus.length;
+  taken.length = lotus.length;
   for (let k = 0; k < 22; k++) {
-    const [y, a, , yer] = bosluk(0.0, 1.2, k % 2 === 0);
-    ekle(nilufer, y, a, arasi(1.02, 1.12), kis(yer * 1.1 - 0.17, 0.16, 0.40),
-      { dogum: 2.12 + 0.015 * k });
+    const [y, a, , spot] = gap(0.0, 1.2, k % 2 === 0);
+    add(leaves, y, a, between(1.02, 1.12), clamp(spot * 1.1 - 0.17, 0.16, 0.40),
+      { birth: 2.12 + 0.015 * k });
   }
-  return { lotus, tomurcuk, kapsul, nilufer };
+  return { lotus, buds, pods, leaves };
 }
 
-// Bir lotus: altın açıyla dizilen taç yaprakları.
-function lotusTaci(b, adet, acik) {
-  const cikti = [];
-  for (let k = 0; k < adet; k++) {
-    const t = pow(k / (adet - 1), 0.85);
-    cikti.push(
-      ...b.yer, b.boy * arasi(0.95, 1.05),
-      ...b.eksen, k * ALTIN + b.a,
-      t, acik * arasi(0.94, 1.04), zar(), b.tur ?? 2,
-      b.dogum + 0.28 * (1 - t), 0, 0, 0);
+// One lotus: petals arranged by the golden angle.
+function lotusPetals(b, count, opened) {
+  const result = [];
+  for (let k = 0; k < count; k++) {
+    const t = pow(k / (count - 1), 0.85);
+    result.push(
+      ...b.spot, b.extent * between(0.95, 1.05),
+      ...b.axis, k * GOLDEN + b.a,
+      t, opened * between(0.94, 1.04), rnd(), b.kind ?? 2,
+      b.birth + 0.28 * (1 - t), 0, 0, 0);
   }
-  return cikti;
+  return result;
 }
 
-// Parametrik yüzey: f(u, v) -> nokta, renk(u, v) -> rgb
-const orgu = { v: [], i: [] };
-function yuzey(f, nu, nv, renk, malzeme, merkez, dogum) {
-  const ilk = orgu.v.length / 14, e = 1e-3;
+// Parametric surface: f(u, v) -> point, color(u, v) -> rgb
+const mesh = { v: [], i: [] };
+function surface(f, nu, nv, color, material, origin, birth) {
+  const first = mesh.v.length / 14, e = 1e-3;
   for (let j = 0; j <= nv; j++) {
     for (let i = 0; i <= nu; i++) {
       const u = i / nu, v = j / nv;
-      const uu = min(u, 1 - e), vv = kis(v, e, 1 - 2 * e);
+      const uu = min(u, 1 - e), vv = clamp(v, e, 1 - 2 * e);
       const o = f(uu, vv);
-      const n = birim(capraz(fark(f(uu + e, vv), o), fark(f(uu, vv + e), o)));
-      orgu.v.push(...f(u, v), ...n, ...renk(u, v), malzeme, ...(merkez || f(u, v)), dogum);
+      const n = unit(cross(subtract(f(uu + e, vv), o), subtract(f(uu, vv + e), o)));
+      mesh.v.push(...f(u, v), ...n, ...color(u, v), material, ...(origin || f(u, v)), birth);
     }
   }
-  const en = nu + 1;
+  const breadth = nu + 1;
   for (let j = 0; j < nv; j++) {
     for (let i = 0; i < nu; i++) {
-      const a = ilk + j * en + i;
-      orgu.i.push(a, a + 1, a + en, a + 1, a + en + 1, a + en);
+      const a = first + j * breadth + i;
+      mesh.i.push(a, a + 1, a + breadth, a + 1, a + breadth + 1, a + breadth);
     }
   }
 }
 
-// Çiçeğin yerel eksenleri: y yukarı, taç dışarı bakar.
-function eksenler(b) {
-  const y = b.eksen;
-  const x = birim(capraz(abs(y[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0], y));
-  const z = capraz(x, y);
-  return p => [0, 1, 2].map(k => b.yer[k] + x[k] * p[0] + y[k] * p[1] + z[k] * p[2]);
+// Local axes of a flower: y points up, petals face outward.
+function localFrame(b) {
+  const y = b.axis;
+  const x = unit(cross(abs(y[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0], y));
+  const z = cross(x, y);
+  return p => [0, 1, 2].map(k => b.spot[k] + x[k] * p[0] + y[k] * p[1] + z[k] * p[2]);
 }
 
-// Lotusun ortası: düz tepeli tohum yuvası ve sarı ercikler.
-function cicekOzu(b) {
-  const yerel = eksenler(b), s = b.boy;
-  const benek = [[0, 0]];
-  for (let k = 0; k < 6; k++) benek.push([0.45, k * TAU / 6]);
-  for (let k = 0; k < 11; k++) benek.push([0.8, k * TAU / 11 + 0.2]);
-  const uzakBenek = (r, a) => min(...benek.map(([q, w]) =>
+// The heart of a lotus: a flat seed head and golden stamens.
+function buildHeart(b) {
+  const local = localFrame(b), s = b.extent;
+  const pits = [[0, 0]];
+  for (let k = 0; k < 6; k++) pits.push([0.45, k * TAU / 6]);
+  for (let k = 0; k < 11; k++) pits.push([0.8, k * TAU / 11 + 0.2]);
+  const pitDistance = (r, a) => min(...pits.map(([q, w]) =>
     hypot(r * cos(a) - q * cos(w), r * sin(a) - q * sin(w))));
-  yuzey((u, v) => {
+  surface((u, v) => {
     const a = u * TAU;
-    const r = v < 0.5 ? ara(0.09, 0.17, v * 2) : 0.17 * (1 - v) * 2;
-    const h = v < 0.5 ? ara(0.02, 0.25, v * 2) : 0.25 + 0.012 * sin((v - 0.5) * TAU);
-    return yerel([r * cos(a) * s, h * s, r * sin(a) * s]);
+    const r = v < 0.5 ? lerp(0.09, 0.17, v * 2) : 0.17 * (1 - v) * 2;
+    const h = v < 0.5 ? lerp(0.02, 0.25, v * 2) : 0.25 + 0.012 * sin((v - 0.5) * TAU);
+    return local([r * cos(a) * s, h * s, r * sin(a) * s]);
   }, 40, 18, (u, v) => {
     if (v < 0.5) return [0.72, 0.70, 0.22];
-    return uzakBenek((1 - v) * 2, u * TAU) < 0.13 ? [0.42, 0.40, 0.10] : [0.93, 0.86, 0.34];
-  }, CICEKOZU, b.yer, b.dogum + 0.35);
+    return pitDistance((1 - v) * 2, u * TAU) < 0.13 ? [0.42, 0.40, 0.10] : [0.93, 0.86, 0.34];
+  }, HEART_M, b.spot, b.birth + 0.35);
 
-  const adet = 46;
-  for (let k = 0; k < adet; k++) {
-    const a = k * ALTIN, kat = arasi(0, 1);
-    const acik = ara(0.35, 0.95, kat), boy = ara(0.30, 0.40, zar());
-    yuzey((u, v) => {
-      const egim = acik * (0.55 + 0.45 * v);
-      const kal = v > 0.68 ? 0.021 * sin((v - 0.68) / 0.32 * Math.PI * 0.86 + 0.42) : 0.010;
-      const r = 0.12 + boy * v * sin(egim), h = 0.05 + boy * v * cos(egim);
+  const count = 46;
+  for (let k = 0; k < count; k++) {
+    const a = k * GOLDEN, layer = between(0, 1);
+    const opened = lerp(0.35, 0.95, layer), extent = lerp(0.30, 0.40, rnd());
+    surface((u, v) => {
+      const tilt = opened * (0.55 + 0.45 * v);
+      const thick = v > 0.68 ? 0.021 * sin((v - 0.68) / 0.32 * Math.PI * 0.86 + 0.42) : 0.010;
+      const r = 0.12 + extent * v * sin(tilt), h = 0.05 + extent * v * cos(tilt);
       const w = u * TAU;
-      return yerel([
-        (r * cos(a) + kal * cos(w) * cos(a) - kal * sin(w) * sin(a)) * s,
-        (h + kal * 0.4 * cos(w)) * s,
-        (r * sin(a) + kal * cos(w) * sin(a) + kal * sin(w) * cos(a)) * s]);
+      return local([
+        (r * cos(a) + thick * cos(w) * cos(a) - thick * sin(w) * sin(a)) * s,
+        (h + thick * 0.4 * cos(w)) * s,
+        (r * sin(a) + thick * cos(w) * sin(a) + thick * sin(w) * cos(a)) * s]);
     }, 4, 7, (u, v) => v > 0.68 ? [0.96, 0.55, 0.08] : [1.0, 0.90, 0.52],
-    CICEKOZU, b.yer, b.dogum + 0.45);
+    HEART_M, b.spot, b.birth + 0.45);
   }
 }
 
-// Kuru tohum kapsülü.
-function tohumKapsulu(b) {
-  const yerel = eksenler(b), s = b.boy;
-  yuzey((u, v) => {
-    const a = u * TAU, kivrim = 1 + 0.035 * cos(a * 14);
-    const r = v < 0.55 ? ara(0.12, 1, pow(v / 0.55, 0.7)) * kivrim : (1 - v) / 0.45;
-    const h = v < 0.55 ? ara(-0.9, 0.35, v / 0.55) : 0.35 + 0.10 * sin((v - 0.55) / 0.45 * 1.57);
-    return yerel([r * cos(a) * s, h * s, r * sin(a) * s]);
+// A dry seed pod.
+function seedPod(b) {
+  const local = localFrame(b), s = b.extent;
+  surface((u, v) => {
+    const a = u * TAU, fold = 1 + 0.035 * cos(a * 14);
+    const r = v < 0.55 ? lerp(0.12, 1, pow(v / 0.55, 0.7)) * fold : (1 - v) / 0.45;
+    const h = v < 0.55 ? lerp(-0.9, 0.35, v / 0.55) : 0.35 + 0.10 * sin((v - 0.55) / 0.45 * 1.57);
+    return local([r * cos(a) * s, h * s, r * sin(a) * s]);
   }, 56, 26, (u, v) => {
     if (v < 0.55) return cos(u * TAU * 14) > 0.4 ? [0.50, 0.56, 0.26] : [0.40, 0.47, 0.21];
     const r = (1 - v) / 0.45, a = u * TAU;
@@ -254,491 +254,491 @@ function tohumKapsulu(b) {
       if (m < 0.15) return [0.90, 0.88, 0.62];
     }
     return [0.66, 0.68, 0.36];
-  }, YAPRAK, b.yer, b.dogum);
+  }, LEAF_M, b.spot, b.birth);
 }
 
-// Yuvarlak, kenarı dalgalı lotus yaprağı.
-function lotusYapragi(b) {
-  const yerel = eksenler(b), s = b.boy, z = zar() * TAU;
-  yuzey((u, v) => {
+// A round lotus leaf with a wavy rim.
+function lotusLeaf(b) {
+  const local = localFrame(b), s = b.extent, z = rnd() * TAU;
+  surface((u, v) => {
     const a = u * TAU;
     const h = 0.30 * v * v - 0.12 + 0.10 * pow(v, 3) * sin(a * 4 + z);
-    return yerel([v * s * cos(a), h * s, v * s * sin(a)]);
+    return local([v * s * cos(a), h * s, v * s * sin(a)]);
   }, 54, 6, (u, v) => {
-    const damar = pow(abs(cos(u * TAU * 9)), 24) * (1 - v * 0.5);
-    return [ara(0.10, 0.36, damar), ara(0.31, 0.56, damar), ara(0.17, 0.30, damar)];
-  }, YAPRAK, b.yer, b.dogum);
+    const vein = pow(abs(cos(u * TAU * 9)), 24) * (1 - v * 0.5);
+    return [lerp(0.10, 0.36, vein), lerp(0.31, 0.56, vein), lerp(0.17, 0.30, vein)];
+  }, LEAF_M, b.spot, b.birth);
 }
 
-function kurdeleyiBagla() {
-  const beyaz = () => [0.95, 0.92, 0.90], m = [0, 0, 0.3], d = ACILIS.kurdele;
-  yuzey((u, v) => {
+function tieRibbon() {
+  const white = () => [0.95, 0.92, 0.90], m = [0, 0, 0.3], d = TIMING.ribbon;
+  surface((u, v) => {
     const a = u * TAU, r = 0.285 + 0.018 * sin(v * Math.PI);
     return [r * sin(a), (v - 0.5) * 0.17, r * cos(a)];
-  }, 40, 4, beyaz, KURDELE, [0, 0, 0], d);
-  for (const yan of [-1, 1]) {
-    yuzey((u, v) => {
-      const a = u * TAU, ac = (1 - cos(a)) / 2;
-      const en = ara(0.06, 0.19, pow(sin(a / 2), 0.8));
-      return [yan * (0.02 + 0.62 * ac),
-        (0.13 + 0.05 * yan) * ac - 0.13 * sin(a) * (0.4 + 0.6 * ac) + (v - 0.5) * en,
-        0.35 + 0.13 * sin(a) - 0.10 * ac + 0.10 * (v - 0.5)];
-    }, 36, 4, beyaz, KURDELE, m, d + 0.05);
-    yuzey((u, v) => {
-      const en = 0.07 + 0.09 * u;
-      return [yan * (0.03 + 0.26 * u + 0.05 * sin(u * 6)) + (v - 0.5) * en,
-        -0.04 - (0.78 + 0.08 * yan) * u + (abs(v - 0.5) - 0.25) * 0.16 * u,
+  }, 40, 4, white, RIBBON_M, [0, 0, 0], d);
+  for (const flip of [-1, 1]) {
+    surface((u, v) => {
+      const a = u * TAU, reveal = (1 - cos(a)) / 2;
+      const breadth = lerp(0.06, 0.19, pow(sin(a / 2), 0.8));
+      return [flip * (0.02 + 0.62 * reveal),
+        (0.13 + 0.05 * flip) * reveal - 0.13 * sin(a) * (0.4 + 0.6 * reveal) + (v - 0.5) * breadth,
+        0.35 + 0.13 * sin(a) - 0.10 * reveal + 0.10 * (v - 0.5)];
+    }, 36, 4, white, RIBBON_M, m, d + 0.05);
+    surface((u, v) => {
+      const breadth = 0.07 + 0.09 * u;
+      return [flip * (0.03 + 0.26 * u + 0.05 * sin(u * 6)) + (v - 0.5) * breadth,
+        -0.04 - (0.78 + 0.08 * flip) * u + (abs(v - 0.5) - 0.25) * 0.16 * u,
         0.33 + 0.40 * sin(min(1, u * 1.4) * 1.57) + 0.03 * sin(v * 6)];
-    }, 4, 24, beyaz, KURDELE, m, d + 0.1);
+    }, 4, 24, white, RIBBON_M, m, d + 0.1);
   }
-  yuzey((u, v) => {
+  surface((u, v) => {
     const a = u * TAU, h = v * Math.PI;
     return [0.085 * sin(h) * sin(a), 0.10 * cos(h), 0.35 + 0.07 * sin(h) * cos(a)];
-  }, 16, 10, beyaz, KURDELE, m, d);
+  }, 16, 10, white, RIBBON_M, m, d);
 }
 
-function buketiKur() {
-  const b = buketiDiz(), tac = [];
-  yuzey((u, v) => {
+function buildBouquet() {
+  const b = arrangeBouquet(), petal = [];
+  surface((u, v) => {
     const a = u * TAU, h = v * Math.PI;
     return [0.96 * sin(h) * sin(a), 1.86 + 0.96 * cos(h), 0.96 * sin(h) * cos(a)];
-  }, 28, 16, () => [0.07, 0.17, 0.09], YAPRAK, null, 2.2);
-  b.nilufer.forEach(lotusYapragi);
-  b.kapsul.forEach(tohumKapsulu);
+  }, 28, 16, () => [0.07, 0.17, 0.09], LEAF_M, null, 2.2);
+  b.leaves.forEach(lotusLeaf);
+  b.pods.forEach(seedPod);
   for (const l of b.lotus) {
-    tac.push(...lotusTaci(l, 20, 1));
-    cicekOzu(l);
+    petal.push(...lotusPetals(l, 20, 1));
+    buildHeart(l);
   }
-  for (const t of b.tomurcuk) tac.push(...lotusTaci(t, 9, 0.12));
-  kurdeleyiBagla();
-  return { ...b, tac: new Float32Array(tac) };
+  for (const t of b.buds) petal.push(...lotusPetals(t, 9, 0.12));
+  tieRibbon();
+  return { ...b, petal: new Float32Array(petal) };
 }
 
-// ---------------------------------------------------------------- gölgeleyiciler
+// ---------------------------------------------------------------- shaders
 
-const ORTAK = `#version 300 es
+const COMMON = `#version 300 es
 precision highp float;
 precision highp int;
 uniform mat4 uVP;
-uniform vec3 uGoz, uL;
+uniform vec3 uEye, uL;
 uniform float uT, uYaw;
-float rasgele(vec2 p) {
+float hash(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * .1031);
   q += dot(q, q.yzx + 33.33);
   return fract((q.x + q.y) * q.z);
 }
-vec3 cevir(vec3 p) {
+vec3 spin(vec3 p) {
   float c = cos(uYaw), s = sin(uYaw);
   return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x);
 }
 `;
 
-const ISIK = `
-uniform highp sampler2DShadow uGolge;
+const LIGHTING = `
+uniform highp sampler2DShadow uShadow;
 uniform mat4 uLVP;
-out vec4 renk;
-float golge(vec3 p, vec3 n) {
+out vec4 color;
+float shadow(vec3 p, vec3 n) {
   vec4 q = uLVP * vec4(p + n * .03, 1.);
   vec3 s = q.xyz * .5 + .5;
   s.z -= .0022;
   float t = 1. / 1024., g = 0.;
-  g += texture(uGolge, s + vec3(-t, -t, 0.) * .8);
-  g += texture(uGolge, s + vec3(t, -t, 0.) * .8);
-  g += texture(uGolge, s + vec3(-t, t, 0.) * .8);
-  g += texture(uGolge, s + vec3(t, t, 0.) * .8);
+  g += texture(uShadow, s + vec3(-t, -t, 0.) * .8);
+  g += texture(uShadow, s + vec3(t, -t, 0.) * .8);
+  g += texture(uShadow, s + vec3(-t, t, 0.) * .8);
+  g += texture(uShadow, s + vec3(t, t, 0.) * .8);
   return g * .25;
 }
-vec3 dogrusal(vec3 c) { return pow(c, vec3(2.2)); }
-vec4 aydinlat(vec3 alb, vec3 n, vec3 p, float gecirgen, float parlak, float malzeme) {
-  vec3 v = normalize(uGoz - p);
+vec3 linear(vec3 c) { return pow(c, vec3(2.2)); }
+vec4 shade(vec3 albedo, vec3 n, vec3 p, float translucency, float shine, float material) {
+  vec3 v = normalize(uEye - p);
   n = normalize(n);
   if (dot(n, v) < 0.) n = -n;
-  float nl = dot(n, uL), g = golge(p, n);
+  float nl = dot(n, uL), g = shadow(p, n);
   float d = max(nl * .82 + .18, 0.) * g;
-  float arka = max(-nl, 0.) * gecirgen * (.35 + .65 * g);
-  vec3 cevre = mix(vec3(.20, .13, .18), vec3(.46, .44, .50), n.y * .5 + .5);
-  cevre += .16 * max(dot(n, v), 0.);
-  float ayna = pow(max(dot(n, normalize(uL + v)), 0.), 40.) * parlak * g;
-  vec3 c = alb * (cevre + d * vec3(1.42, 1.34, 1.26))
-         + alb * alb * arka * vec3(1.5, .9, .9) + ayna;
+  float back = max(-nl, 0.) * translucency * (.35 + .65 * g);
+  vec3 ambient = mix(vec3(.20, .13, .18), vec3(.46, .44, .50), n.y * .5 + .5);
+  ambient += .16 * max(dot(n, v), 0.);
+  float gloss = pow(max(dot(n, normalize(uL + v)), 0.), 40.) * shine * g;
+  vec3 c = albedo * (ambient + d * vec3(1.42, 1.34, 1.26))
+         + albedo * albedo * back * vec3(1.5, .9, .9) + gloss;
   c = c / (1. + .16 * c);
-  return vec4(pow(c, vec3(1. / 2.2)), malzeme / 15.);
+  return vec4(pow(c, vec3(1. / 2.2)), material / 15.);
 }
 `;
 
-// Taç yaprağı: tabanda diklenen, ucunda kıvrılan kayık biçimi.
-const TAC_VS = ORTAK + `
+// A petal: boat shaped, upright at the base, curling at the tip.
+const PETAL_VS = COMMON + `
 layout(location = 0) in vec2 aQ;
-layout(location = 1) in vec4 aYer;
-layout(location = 2) in vec4 aEksen;
-layout(location = 3) in vec4 aBicim;
-layout(location = 4) in vec4 aZaman;
+layout(location = 1) in vec4 aPlace;
+layout(location = 2) in vec4 aAxis;
+layout(location = 3) in vec4 aShape;
+layout(location = 4) in vec4 aBirth;
 out vec3 vP, vN;
 out vec2 vQ;
 flat out vec4 vB;
-out float vYas;
-vec3 tac(vec2 q, float t, float acik, float seed) {
-  float a = mix(mix(.50, .72, t), mix(.98, 1.62, t), acik);
-  float e = mix(mix(-.62, -.40, t), mix(.04, .92, t), acik);
+out float vAge;
+vec3 petal(vec2 q, float t, float opened, float seed) {
+  float a = mix(mix(.50, .72, t), mix(.98, 1.62, t), opened);
+  float e = mix(mix(-.62, -.40, t), mix(.04, .92, t), opened);
   float b = e - a, s = q.y, f = a + b * s;
-  float boy = mix(.70, 1., smoothstep(0., .7, t));
-  float r = (cos(a) - cos(f)) / b * boy;
-  float y = (sin(f) - sin(a)) / b * boy;
+  float extent = mix(.70, 1., smoothstep(0., .7, t));
+  float r = (cos(a) - cos(f)) / b * extent;
+  float y = (sin(f) - sin(a)) / b * extent;
   float w = .30 * mix(.90, 1., t) * 3.02 * pow(s, .75) * pow(1. - s, .85);
   w += .008;
-  float kayik = (.62 - .22 * t * acik) * w * q.x * q.x;
-  kayik += .018 * sin(s * 11. + seed * 40.) * q.x * q.x * acik;
-  kayik -= .05 * t * acik * smoothstep(.75, 1., s);
-  return vec3(.085 + r - cos(f) * kayik, y + sin(f) * kayik, q.x * w);
+  float cup = (.62 - .22 * t * opened) * w * q.x * q.x;
+  cup += .018 * sin(s * 11. + seed * 40.) * q.x * q.x * opened;
+  cup -= .05 * t * opened * smoothstep(.75, 1., s);
+  return vec3(.085 + r - cos(f) * cup, y + sin(f) * cup, q.x * w);
 }
 void main() {
-  float yas = uT - aZaman.x;
-  float ac = smoothstep(0., 1.5, yas);
-  float buyu = 1. - pow(1. - clamp(yas / .8, 0., 1.), 3.);
-  float soluk = .018 * sin(uT * .9 + aBicim.z * 6.28);
-  float acik = aBicim.y * ac + soluk * ac;
+  float age = uT - aBirth.x;
+  float reveal = smoothstep(0., 1.5, age);
+  float grow = 1. - pow(1. - clamp(age / .8, 0., 1.), 3.);
+  float breath = .018 * sin(uT * .9 + aShape.z * 6.28);
+  float opened = aShape.y * reveal + breath * reveal;
   vec2 q = aQ, h = vec2(aQ.x, min(aQ.y, .95));
-  vec3 yerel = tac(q, aBicim.x, acik, aBicim.z);
-  vec3 o = tac(h, aBicim.x, acik, aBicim.z);
-  vec3 du = tac(h + vec2(.02, 0.), aBicim.x, acik, aBicim.z) - o;
-  vec3 dv = tac(h + vec2(0., .02), aBicim.x, acik, aBicim.z) - o;
+  vec3 local = petal(q, aShape.x, opened, aShape.z);
+  vec3 o = petal(h, aShape.x, opened, aShape.z);
+  vec3 du = petal(h + vec2(.02, 0.), aShape.x, opened, aShape.z) - o;
+  vec3 dv = petal(h + vec2(0., .02), aShape.x, opened, aShape.z) - o;
   vec3 n = normalize(cross(dv, du));
-  vec3 Y = aEksen.xyz;
+  vec3 Y = aAxis.xyz;
   vec3 X = normalize(cross(abs(Y.y) < .95 ? vec3(0., 1., 0.) : vec3(1., 0., 0.), Y));
   vec3 Z = cross(X, Y);
-  float c = cos(aEksen.w), s = sin(aEksen.w);
+  float c = cos(aAxis.w), s = sin(aAxis.w);
   vec3 R = X * c + Z * s, S = Z * c - X * s;
-  vec3 p = aYer.xyz + (R * yerel.x + Y * yerel.y + S * yerel.z) * aYer.w * buyu;
-  vP = cevir(p);
-  vN = cevir(R * n.x + Y * n.y + S * n.z);
-  vQ = q; vB = aBicim; vYas = yas;
-  gl_Position = yas <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
+  vec3 p = aPlace.xyz + (R * local.x + Y * local.y + S * local.z) * aPlace.w * grow;
+  vP = spin(p);
+  vN = spin(R * n.x + Y * n.y + S * n.z);
+  vQ = q; vB = aShape; vAge = age;
+  gl_Position = age <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
 }
 `;
 
-const TAC_FS = ORTAK + ISIK + `
+const PETAL_FS = COMMON + LIGHTING + `
 in vec3 vP, vN;
 in vec2 vQ;
 flat in vec4 vB;
-in float vYas;
+in float vAge;
 void main() {
   float u = vQ.x, s = vQ.y, seed = vB.z;
-  if (rasgele(floor(vec2(u * 9. + 9., s * 18.)) + seed * 91.) > vYas * 1.7) discard;
-  vec3 taban, orta, uc, kenar = dogrusal(vec3(1., .90, .94));
+  if (hash(floor(vec2(u * 9. + 9., s * 18.)) + seed * 91.) > vAge * 1.7) discard;
+  vec3 base, middle, tip, edge = linear(vec3(1., .90, .94));
   if (vB.w < .5) {
-    taban = dogrusal(vec3(1., .93, .84));
-    orta = dogrusal(vec3(.99, .66, .79));
-    uc = dogrusal(vec3(.90, .16, .48));
+    base = linear(vec3(1., .93, .84));
+    middle = linear(vec3(.99, .66, .79));
+    tip = linear(vec3(.90, .16, .48));
   } else if (vB.w < 1.5) {
-    taban = dogrusal(vec3(.96, .93, .74));
-    orta = dogrusal(vec3(.95, .89, .84));
-    uc = dogrusal(vec3(.93, .58, .70));
+    base = linear(vec3(.96, .93, .74));
+    middle = linear(vec3(.95, .89, .84));
+    tip = linear(vec3(.93, .58, .70));
   } else {
-    taban = dogrusal(vec3(.62, .72, .42));
-    orta = dogrusal(vec3(.93, .42, .60));
-    uc = dogrusal(vec3(.80, .10, .38));
+    base = linear(vec3(.62, .72, .42));
+    middle = linear(vec3(.93, .42, .60));
+    tip = linear(vec3(.80, .10, .38));
   }
-  vec3 c = mix(taban, orta, smoothstep(.10, .50, s));
-  c = mix(c, uc, smoothstep(.42, .90, s + .10 * (1. - abs(u))) * .94);
-  float damar = abs(fract(u * 5.5 * (1. - .25 * s) + .5) - .5);
-  c *= 1. - .22 * smoothstep(.14, .0, damar) * smoothstep(.05, .4, s);
-  c = mix(c, kenar, smoothstep(.80, .97, abs(u)) * .72);
+  vec3 c = mix(base, middle, smoothstep(.10, .50, s));
+  c = mix(c, tip, smoothstep(.42, .90, s + .10 * (1. - abs(u))) * .94);
+  float vein = abs(fract(u * 5.5 * (1. - .25 * s) + .5) - .5);
+  c *= 1. - .22 * smoothstep(.14, .0, vein) * smoothstep(.05, .4, s);
+  c = mix(c, edge, smoothstep(.80, .97, abs(u)) * .72);
   c *= .42 + .58 * smoothstep(.0, .34, s);
-  vec4 r = aydinlat(c, vN, vP, .55, .22, 1.);
-  // çiy damlaları
+  vec4 r = shade(c, vN, vP, .55, .22, 1.);
+  // dew drops
   vec2 g = vec2(u * 2.6, s * 6.) + seed * 37., k = floor(g);
-  float h = rasgele(k);
-  vec2 m = fract(g) - vec2(.3 + .4 * rasgele(k + 7.), .3 + .4 * rasgele(k + 19.));
-  float ciy = step(.76, h) * smoothstep(.13, .05, length(m * vec2(.62, 1.)));
-  r.rgb = mix(r.rgb, vec3(1.), ciy * (.62 + .38 * sin(uT * 2. + h * 60.)));
-  float taze = 1. - smoothstep(.55, 1.5, vYas);
+  float h = hash(k);
+  vec2 m = fract(g) - vec2(.3 + .4 * hash(k + 7.), .3 + .4 * hash(k + 19.));
+  float dew = step(.76, h) * smoothstep(.13, .05, length(m * vec2(.62, 1.)));
+  r.rgb = mix(r.rgb, vec3(1.), dew * (.62 + .38 * sin(uT * 2. + h * 60.)));
+  float fresh = 1. - smoothstep(.55, 1.5, vAge);
   float l = dot(r.rgb, vec3(.3, .6, .1));
-  r.rgb = mix(r.rgb, l * vec3(1.06, .86, .90) + .10, taze * .82);
-  renk = r;
+  r.rgb = mix(r.rgb, l * vec3(1.06, .86, .90) + .10, fresh * .82);
+  color = r;
 }
 `;
 
-// Kâğıt: boğumdan yukarı açılan, köşeli üç kat.
-const KAGIT_VS = ORTAK + `
+// Paper: three cornered layers opening up from the knot.
+const PAPER_VS = COMMON + `
 layout(location = 0) in vec2 aQ;
-uniform float uBuyu, uKose;
+uniform float uGrow, uCorners;
 out vec3 vP, vN;
 out vec3 vK;
-flat out float vKat;
-vec3 kagit(float a, float s, float kat, out float q, out float kivrim) {
-  float kose = 5. + kat, w = a * 6.2831853;
-  float kama = abs(fract(a * kose + .2 + .55 * kat) * 2. - 1.);
-  q = s * (.84 + (.23 - .05 * kat) * pow(kama, 1.2) * uKose) * uBuyu;
-  kivrim = sin(w * kose * 3. + 1.4 * kat) + .5 * sin(w * kose * 5. + 2.);
+flat out float vLayer;
+vec3 paper(float a, float s, float layer, out float q, out float fold) {
+  float corner = 5. + layer, w = a * 6.2831853;
+  float wedge = abs(fract(a * corner + .2 + .55 * layer) * 2. - 1.);
+  q = s * (.84 + (.23 - .05 * layer) * pow(wedge, 1.2) * uCorners) * uGrow;
+  fold = sin(w * corner * 3. + 1.4 * layer) + .5 * sin(w * corner * 5. + 2.);
   float r, y;
   if (q < .17) {
     float k = q / .17;
     y = mix(-.80, 0., k) + .05 * sin(w * 7.) * (1. - k);
     r = .25 + .40 * smoothstep(1., .30, k) - .07 * smoothstep(.3, 0., k);
-    r *= 1. + .055 * sin(w * 13. + kat) * (1. - .4 * k);
+    r *= 1. + .055 * sin(w * 13. + layer) * (1. - .4 * k);
   } else {
     float k = (q - .17) / .83;
     y = 2.10 * pow(k, 1.04);
     r = .25 + 1.68 * pow(k, .90);
-    r *= 1. + .034 * kivrim * smoothstep(.0, .35, k) * (1. - .35 * k);
+    r *= 1. + .034 * fold * smoothstep(.0, .35, k) * (1. - .35 * k);
     r *= 1. + .05 * sin(w * 13.) * exp(-k * 9.);
-    r += .05 * kat * smoothstep(.1, .8, k);
-    y -= .11 * kat * smoothstep(.2, .9, k);
+    r += .05 * layer * smoothstep(.1, .8, k);
+    y -= .11 * layer * smoothstep(.2, .9, k);
   }
   return vec3(r * sin(w), y, r * cos(w));
 }
 void main() {
-  float kat = float(gl_InstanceID), q, k, z;
-  vec3 p = kagit(aQ.x, aQ.y, kat, q, k);
+  float layer = float(gl_InstanceID), q, k, z;
+  vec3 p = paper(aQ.x, aQ.y, layer, q, k);
   vK = vec3(aQ.y, q, k);
   float s = min(aQ.y, .985);
-  vec3 o = kagit(aQ.x, s, kat, z, z);
-  vec3 a = kagit(aQ.x + .002, s, kat, z, z) - o;
-  vec3 b = kagit(aQ.x, s + .012, kat, z, z) - o;
-  vN = cevir(normalize(cross(b, a)));
-  vP = cevir(p);
-  vKat = kat;
-  gl_Position = uBuyu <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
+  vec3 o = paper(aQ.x, s, layer, z, z);
+  vec3 a = paper(aQ.x + .002, s, layer, z, z) - o;
+  vec3 b = paper(aQ.x, s + .012, layer, z, z) - o;
+  vN = spin(normalize(cross(b, a)));
+  vP = spin(p);
+  vLayer = layer;
+  gl_Position = uGrow <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
 }
 `;
 
-const KAGIT_FS = ORTAK + ISIK + `
-uniform float uTaze;
+const PAPER_FS = COMMON + LIGHTING + `
+uniform float uFresh;
 in vec3 vP, vN;
 in vec3 vK;
-flat in float vKat;
+flat in float vLayer;
 void main() {
-  float ton = .60 + .13 * vK.z + .22 * smoothstep(.35, 1., vK.x);
-  ton -= .45 * exp(-pow((vK.y - .15) / .05, 2.));
-  vec3 koyu = dogrusal(vec3(.60, .33, .41)), acik = dogrusal(vec3(.95, .69, .75));
-  vec3 c = mix(koyu, acik, clamp(ton, 0., 1.));
-  c = mix(c, dogrusal(vec3(1., .89, .91)), .8 * smoothstep(.965, .985, vK.x));
-  vec4 r = aydinlat(c * .84, vN, vP, .5, .05, 2.);
+  float tone = .60 + .13 * vK.z + .22 * smoothstep(.35, 1., vK.x);
+  tone -= .45 * exp(-pow((vK.y - .15) / .05, 2.));
+  vec3 dark = linear(vec3(.60, .33, .41)), opened = linear(vec3(.95, .69, .75));
+  vec3 c = mix(dark, opened, clamp(tone, 0., 1.));
+  c = mix(c, linear(vec3(1., .89, .91)), .8 * smoothstep(.965, .985, vK.x));
+  vec4 r = shade(c * .84, vN, vP, .5, .05, 2.);
   float l = dot(r.rgb, vec3(.3, .6, .1));
-  r.rgb = mix(r.rgb, l * vec3(1.10, .92, .95) + .12, uTaze * .7);
-  renk = r;
+  r.rgb = mix(r.rgb, l * vec3(1.10, .92, .95) + .12, uFresh * .7);
+  color = r;
 }
 `;
 
-const KATI_VS = ORTAK + `
+const SOLID_VS = COMMON + `
 layout(location = 0) in vec3 aP;
 layout(location = 1) in vec3 aN;
-layout(location = 2) in vec4 aRenk;
-layout(location = 3) in vec4 aMerkez;
+layout(location = 2) in vec4 aColor;
+layout(location = 3) in vec4 aOrigin;
 out vec3 vP, vN;
 out vec4 vR;
-out float vYas;
+out float vAge;
 void main() {
-  float yas = uT - aMerkez.w;
-  float b = 1. - pow(1. - clamp(yas / .7, 0., 1.), 3.);
-  vP = cevir(mix(aMerkez.xyz, aP, b));
-  vN = cevir(aN); vR = aRenk; vYas = yas;
-  gl_Position = yas <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
+  float age = uT - aOrigin.w;
+  float b = 1. - pow(1. - clamp(age / .7, 0., 1.), 3.);
+  vP = spin(mix(aOrigin.xyz, aP, b));
+  vN = spin(aN); vR = aColor; vAge = age;
+  gl_Position = age <= 0. ? vec4(2., 2., 2., 1.) : uVP * vec4(vP, 1.);
 }
 `;
 
-const KATI_FS = ORTAK + ISIK + `
+const SOLID_FS = COMMON + LIGHTING + `
 in vec3 vP, vN;
 in vec4 vR;
-in float vYas;
+in float vAge;
 void main() {
   float m = floor(vR.a + .5);
-  if (m == 3. && rasgele(floor(gl_FragCoord.xy / vec2(2., 3.))) > vYas * 1.8) discard;
-  vec4 r = aydinlat(dogrusal(vR.rgb), vN, vP, m == 3. ? .5 : .2, m == 3. ? .12 : .05, m);
+  if (m == 3. && hash(floor(gl_FragCoord.xy / vec2(2., 3.))) > vAge * 1.8) discard;
+  vec4 r = shade(linear(vR.rgb), vN, vP, m == 3. ? .5 : .2, m == 3. ? .12 : .05, m);
   float l = dot(r.rgb, vec3(.3, .6, .1));
-  r.rgb = mix(r.rgb, l * vec3(1.04, .94, .94) + .10 * smoothstep(.12, .4, l), (1. - smoothstep(.4, 1.2, vYas)) * .75);
-  renk = r;
+  r.rgb = mix(r.rgb, l * vec3(1.04, .94, .94) + .10 * smoothstep(.12, .4, l), (1. - smoothstep(.4, 1.2, vAge)) * .75);
+  color = r;
 }
 `;
 
-const KANAT_VS = ORTAK + `
+const WING_VS = COMMON + `
 layout(location = 0) in vec3 aP;
 layout(location = 1) in vec3 aQ;
-uniform vec3 uYer, uSag, uUst, uIleri;
-uniform float uCirp;
+uniform vec3 uSpot, uSide, uLift, uForward;
+uniform float uFlap;
 out vec3 vQ;
 void main() {
-  float yan = aQ.z, x = abs(aP.x), a = uCirp * (1. + .12 * x);
-  vec3 p = yan == 0. ? uSag * aP.x + uUst * aP.y + uIleri * aP.z
-    : uSag * yan * x * cos(a) + uUst * (x * sin(a) + .02) + uIleri * aP.z;
+  float flip = aQ.z, x = abs(aP.x), a = uFlap * (1. + .12 * x);
+  vec3 p = flip == 0. ? uSide * aP.x + uLift * aP.y + uForward * aP.z
+    : uSide * flip * x * cos(a) + uLift * (x * sin(a) + .02) + uForward * aP.z;
   vQ = aQ;
-  gl_Position = uVP * vec4(uYer + p, 1.);
+  gl_Position = uVP * vec4(uSpot + p, 1.);
 }
 `;
 
-const KANAT_FS = ORTAK + `
-uniform sampler2D uKanat;
-uniform float uCirp;
+const WING_FS = COMMON + `
+uniform sampler2D uWing;
+uniform float uFlap;
 in vec3 vQ;
-out vec4 renk;
+out vec4 color;
 void main() {
-  if (vQ.z == 0.) { renk = vec4(mix(vec3(.20, .13, .10), vec3(.42, .30, .24), vQ.x), 6. / 15.); return; }
-  vec4 t = texture(uKanat, vQ.xy);
+  if (vQ.z == 0.) { color = vec4(mix(vec3(.20, .13, .10), vec3(.42, .30, .24), vQ.x), 6. / 15.); return; }
+  vec4 t = texture(uWing, vQ.xy);
   if (t.a < .5) discard;
-  float yanar = .84 + .34 * sin(uCirp * 2.2 + vQ.z * .7 + vQ.x * 1.8);
-  renk = vec4(t.rgb * mix(1., yanar, step(.25, t.b)), 6. / 15.);
+  float shimmer = .84 + .34 * sin(uFlap * 2.2 + vQ.z * .7 + vQ.x * 1.8);
+  color = vec4(t.rgb * mix(1., shimmer, step(.25, t.b)), 6. / 15.);
 }
 `;
 
-// Arkadaki isim: harf harf örülmüş bir silüet.
-const ISIM_VS = ORTAK + `
-uniform vec3 uKose0, uEn, uBoy;
-uniform vec4 uKare;
+// The name behind: a silhouette woven letter by letter.
+const NAME_VS = COMMON + `
+uniform vec3 uOrigin, uWide, uTall;
+uniform vec4 uTile;
 out vec2 vQ, vE;
 void main() {
   vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1);
-  vQ = uKare.xy + q * uKare.zw; vE = q;
-  gl_Position = uVP * vec4(uKose0 + uEn * q.x + uBoy * q.y, 1.);
+  vQ = uTile.xy + q * uTile.zw; vE = q;
+  gl_Position = uVP * vec4(uOrigin + uWide * q.x + uTall * q.y, 1.);
 }
 `;
 
-const ISIM_FS = ORTAK + `
-uniform sampler2D uHarf;
-uniform vec3 uKelebek;
-uniform float uSira;
+const NAME_FS = COMMON + `
+uniform sampler2D uLetters;
+uniform vec3 uButterfly;
+uniform float uIndex;
 in vec2 vQ, vE;
-out vec4 renk;
+out vec4 color;
 void main() {
-  if (texture(uHarf, vQ).r < .5) discard;
-  float bas = .25 + uSira * .34 + (1. - vE.y) * .35;
-  float ac = smoothstep(0., 1.1, uT - bas - .5 * rasgele(floor(vE * vec2(46., 60.)) + uSira));
-  if (ac <= 0.) discard;
+  if (texture(uLetters, vQ).r < .5) discard;
+  float begin = .25 + uIndex * .34 + (1. - vE.y) * .35;
+  float reveal = smoothstep(0., 1.1, uT - begin - .5 * hash(floor(vE * vec2(46., 60.)) + uIndex));
+  if (reveal <= 0.) discard;
   vec3 c = mix(vec3(.25, .05, .14), vec3(.47, .12, .27), vE.y);
-  float isilti = fract((uT * .11) - (uSira + vE.x + vE.y * .5) * .16);
-  c += vec3(.30, .13, .20) * exp(-pow((isilti - .5) * 13., 2.));
-  float d = length((gl_FragCoord.xy - uKelebek.xy) / uKelebek.z);
+  float gleam = fract((uT * .11) - (uIndex + vE.x + vE.y * .5) * .16);
+  c += vec3(.30, .13, .20) * exp(-pow((gleam - .5) * 13., 2.));
+  float d = length((gl_FragCoord.xy - uButterfly.xy) / uButterfly.z);
   c += vec3(.14, .34, .62) * exp(-d * d * 2.4);
-  renk = vec4(c * ac, 7. / 15.);
+  color = vec4(c * reveal, 7. / 15.);
 }
 `;
 
-const TAM_VS = `#version 300 es
+const FULL_VS = `#version 300 es
 void main() {
   vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
   gl_Position = vec4(p * 2. - 1., 0., 1.);
 }
 `;
 
-// Sahneyi harf hücrelerine böler, nesne sınırlarını koyulaştırır.
-const HUCRE_FS = `#version 300 es
+// Splits the scene into letter cells and darkens object edges.
+const CELL_FS = `#version 300 es
 precision highp float;
-uniform sampler2D uRenk;
-uniform highp sampler2D uDerin;
-uniform ivec2 uAlt;
-uniform vec2 uYakUz;
-out vec4 renk;
-float derin(ivec2 c) {
-  c = clamp(c, ivec2(0), textureSize(uDerin, 0) / uAlt - 1);
-  float z = texelFetch(uDerin, c * uAlt + uAlt / 2, 0).r * 2. - 1.;
-  return 2. * uYakUz.x * uYakUz.y / (uYakUz.y + uYakUz.x - z * (uYakUz.y - uYakUz.x));
+uniform sampler2D uColor;
+uniform highp sampler2D uDepth;
+uniform ivec2 uSamples;
+uniform vec2 uNearFar;
+out vec4 color;
+float depth(ivec2 c) {
+  c = clamp(c, ivec2(0), textureSize(uDepth, 0) / uSamples - 1);
+  float z = texelFetch(uDepth, c * uSamples + uSamples / 2, 0).r * 2. - 1.;
+  return 2. * uNearFar.x * uNearFar.y / (uNearFar.y + uNearFar.x - z * (uNearFar.y - uNearFar.x));
 }
 void main() {
-  ivec2 h = ivec2(gl_FragCoord.xy), o = h * uAlt;
+  ivec2 h = ivec2(gl_FragCoord.xy), o = h * uSamples;
   vec3 s = vec3(0.), a = vec3(0.);
-  float n = 0., m = 0., tur = 0.;
-  for (int j = 0; j < uAlt.y; j++) for (int i = 0; i < uAlt.x; i++) {
-    vec4 t = texelFetch(uRenk, o + ivec2(i, j), 0);
+  float n = 0., m = 0., kind = 0.;
+  for (int j = 0; j < uSamples.y; j++) for (int i = 0; i < uSamples.x; i++) {
+    vec4 t = texelFetch(uColor, o + ivec2(i, j), 0);
     float k = floor(t.a * 15. + .5);
     if (k == 0.) continue;
     if (k == 7.) { a += t.rgb; m += 1.; }
-    else { s += t.rgb; n += 1.; tur = k; }
+    else { s += t.rgb; n += 1.; kind = k; }
   }
-  float yari = float(uAlt.x * uAlt.y) * .5;
-  if (n < yari) {
-    renk = m >= yari * .8 ? vec4(a / m, 7. / 15.) : vec4(0.);
+  float halfCell = float(uSamples.x * uSamples.y) * .5;
+  if (n < halfCell) {
+    color = m >= halfCell * .8 ? vec4(a / m, 7. / 15.) : vec4(0.);
     return;
   }
   vec3 c = s / n;
-  float d = derin(h), kapali = 0., sinir = 0.;
+  float d = depth(h), occlusion = 0., seam = 0.;
   for (int k = 0; k < 16; k++) {
     float w = float(k) * 2.39996, r = .9 + 7.5 * sqrt(float(k) / 16.);
-    float f = d - derin(h + ivec2(round(vec2(cos(w) * 1.5, sin(w)) * r)));
-    kapali += smoothstep(.04, .30, f) * (1. - smoothstep(.7, 1.8, f));
+    float f = d - depth(h + ivec2(round(vec2(cos(w) * 1.5, sin(w)) * r)));
+    occlusion += smoothstep(.04, .30, f) * (1. - smoothstep(.7, 1.8, f));
   }
-  sinir = max(sinir, d - derin(h + ivec2(1, 0)));
-  sinir = max(sinir, d - derin(h - ivec2(1, 0)));
-  sinir = max(sinir, d - derin(h + ivec2(0, 1)));
-  sinir = max(sinir, d - derin(h - ivec2(0, 1)));
-  if (tur != 6.) {
-    c *= 1. - .62 * kapali / 16.;
-    c *= 1. - .50 * smoothstep(.12, .34, sinir);
+  seam = max(seam, d - depth(h + ivec2(1, 0)));
+  seam = max(seam, d - depth(h - ivec2(1, 0)));
+  seam = max(seam, d - depth(h + ivec2(0, 1)));
+  seam = max(seam, d - depth(h - ivec2(0, 1)));
+  if (kind != 6.) {
+    c *= 1. - .62 * occlusion / 16.;
+    c *= 1. - .50 * smoothstep(.12, .34, seam);
   }
-  renk = vec4(c, tur / 15.);
+  color = vec4(c, kind / 15.);
 }
 `;
 
-const MASKE = `
+const MASK = `
 uniform vec4 uPanel;
-uniform float uYumusak;
-float maske(vec2 p) {
+uniform float uSoft;
+float mask(vec2 p) {
   vec2 d = max(uPanel.xy - p, p - uPanel.zw);
-  return clamp(length(max(d, 0.)) / uYumusak, 0., 1.);
+  return clamp(length(max(d, 0.)) / uSoft, 0., 1.);
 }
 `;
 
-const SON_FS = `#version 300 es
+const FINAL_FS = `#version 300 es
 precision highp float;
 precision highp int;
-uniform sampler2D uHucreler, uYazi;
-uniform ivec2 uHucre;
-uniform int uUzun[8];
-out vec4 renk;
-` + MASKE + `
-float rasgele(vec2 p) {
+uniform sampler2D uCells, uGlyphs;
+uniform ivec2 uCell;
+uniform int uLengths[8];
+out vec4 color;
+` + MASK + `
+float hash(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * .1031);
   q += dot(q, q.yzx + 33.33);
   return fract((q.x + q.y) * q.z);
 }
 void main() {
-  ivec2 f = ivec2(gl_FragCoord.xy), h = f / uHucre, i = f - h * uHucre;
-  vec4 t = texelFetch(uHucreler, h, 0);
-  int tur = int(t.a * 15. + .5);
-  float ac = maske((vec2(h) + .5) * vec2(uHucre));
-  if (tur == 0 || rasgele(vec2(h)) > ac * 1.25) { renk = vec4(0., 0., 0., 1.); return; }
-  int harf = (h.x + h.y * 3) % uUzun[tur];
-  float g = texelFetch(uYazi, ivec2(harf * uHucre.x + i.x, tur * uHucre.y + uHucre.y - 1 - i.y), 0).r;
-  vec3 c = t.rgb * mix(tur == 7 ? .34 : .66, 1.32, g);
-  renk = vec4(c * smoothstep(0., .8, ac), 1.);
+  ivec2 f = ivec2(gl_FragCoord.xy), h = f / uCell, i = f - h * uCell;
+  vec4 t = texelFetch(uCells, h, 0);
+  int kind = int(t.a * 15. + .5);
+  float reveal = mask((vec2(h) + .5) * vec2(uCell));
+  if (kind == 0 || hash(vec2(h)) > reveal * 1.25) { color = vec4(0., 0., 0., 1.); return; }
+  int letter = (h.x + h.y * 3) % uLengths[kind];
+  float g = texelFetch(uGlyphs, ivec2(letter * uCell.x + i.x, kind * uCell.y + uCell.y - 1 - i.y), 0).r;
+  vec3 c = t.rgb * mix(kind == 7 ? .34 : .66, 1.32, g);
+  color = vec4(c * smoothstep(0., .8, reveal), 1.);
 }
 `;
 
-const TOZ_VS = ORTAK + `
+const DUST_VS = COMMON + `
 layout(location = 0) in vec4 aP;
 layout(location = 1) in vec4 aV;
-layout(location = 2) in vec4 aH;
-uniform float uBoyut;
+layout(location = 2) in vec4 aTarget;
+uniform float uSize;
 out vec4 vR;
 void main() {
-  float yas = uT - aP.w, k = yas / aV.w;
+  float age = uT - aP.w, k = age / aV.w;
   if (k < 0. || k >= 1.) { gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
-  vec3 p = aP.xyz + aV.xyz * (1. - exp(-1.9 * yas)) / 1.9;
-  p.y -= .28 * yas * yas * (1. - aH.w);
-  p = mix(p, aH.xyz, aH.w * k * k * (3. - 2. * k));
+  vec3 p = aP.xyz + aV.xyz * (1. - exp(-1.9 * age)) / 1.9;
+  p.y -= .28 * age * age * (1. - aTarget.w);
+  p = mix(p, aTarget.xyz, aTarget.w * k * k * (3. - 2. * k));
   float s = fract(aP.w * 917.3 + aV.x * 31.7);
-  p += .05 * sin(vec3(5., 4., 6.) * yas + s * 40.);
+  p += .05 * sin(vec3(5., 4., 6.) * age + s * 40.);
   vec3 c = mix(vec3(.62, .84, 1.), mix(vec3(1.), vec3(1., .84, .92), s), smoothstep(0., .4, k));
   vR = vec4(c, (1. - k) * smoothstep(0., .04, k) * (.35 + .65 * s));
   gl_Position = uVP * vec4(p, 1.);
-  gl_PointSize = uBoyut * (.8 + .7 * s);
+  gl_PointSize = uSize * (.8 + .7 * s);
 }
 `;
 
-const TOZ_FS = `#version 300 es
+const DUST_FS = `#version 300 es
 precision highp float;
 in vec4 vR;
-out vec4 renk;
-` + MASKE + `
-void main() { renk = vec4(vR.rgb * vR.a * maske(gl_FragCoord.xy), 1.); }
+out vec4 color;
+` + MASK + `
+void main() { color = vec4(vR.rgb * vR.a * mask(gl_FragCoord.xy), 1.); }
 `;
 
-const BOS_FS = `#version 300 es
+const EMPTY_FS = `#version 300 es
 precision mediump float;
 void main() {}
 `;
 
-// ---------------------------------------------------------------- matrisler
+// ---------------------------------------------------------------- matrices
 
-function carp(a, b) {
+function multiply(a, b) {
   const o = new Float32Array(16);
   for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
     o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1]
@@ -746,19 +746,19 @@ function carp(a, b) {
   }
   return o;
 }
-function bak(goz, hedef) {
-  const z = birim(fark(goz, hedef)), x = birim(capraz([0, 1, 0], z)), y = capraz(z, x);
+function lookAt(eye, target) {
+  const z = unit(subtract(eye, target)), x = unit(cross([0, 1, 0], z)), y = cross(z, x);
   return { x, y, z, m: [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
-    -nokta(x, goz), -nokta(y, goz), -nokta(z, goz), 1] };
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1] };
 }
-const YAKIN = 0.4, UZAK = 26;
-const izdusum = (f, oran, sx, sy) => [f / oran, 0, 0, 0, 0, f, 0, 0,
-  -sx, -sy, (UZAK + YAKIN) / (YAKIN - UZAK), -1, 0, 0, 2 * UZAK * YAKIN / (YAKIN - UZAK), 0];
+const NEAR = 0.4, FAR = 26;
+const projection = (f, ratio, sx, sy) => [f / ratio, 0, 0, 0, 0, f, 0, 0,
+  -sx, -sy, (FAR + NEAR) / (NEAR - FAR), -1, 0, 0, 2 * FAR * NEAR / (NEAR - FAR), 0];
 
-// ---------------------------------------------------------------- kelebek
+// ---------------------------------------------------------------- butterfly
 
-// Açılışta kelebeğin izlediği yol: [zaman, x, y, z]
-const UCUS = [
+// The path the butterfly follows at the start: [time, x, y, z]
+const FLIGHT = [
   [0.0, -1.55, 0.86, 1.2], [0.2, -1.62, 1.12, 1.2], [0.4, -1.98, 1.24, 1.1],
   [0.6, -2.02, 0.90, 1.1], [0.8, -1.72, 0.42, 1.1], [1.0, -0.85, 0.26, 1.2],
   [1.2, 0.24, 0.44, 1.1], [1.4, 1.14, 1.02, 0.8], [1.6, 1.44, 1.55, 0.4],
@@ -768,30 +768,30 @@ const UCUS = [
   [3.6, -0.56, 3.02, 1.3], [3.8, -0.18, 3.10, 1.3], [4.3, 0.10, 3.18, 1.3],
   [5.0, 0.95, 3.16, 1.1]];
 
-function ucusYolu(t) {
+function flightPath(t) {
   let i = 0;
-  while (i < UCUS.length - 2 && UCUS[i + 1][0] <= t) i++;
-  const p = k => UCUS[kis(k, 0, UCUS.length - 1)];
+  while (i < FLIGHT.length - 2 && FLIGHT[i + 1][0] <= t) i++;
+  const p = k => FLIGHT[clamp(k, 0, FLIGHT.length - 1)];
   const [a, b, c, d] = [p(i - 1), p(i), p(i + 1), p(i + 2)];
-  const k = kis((t - b[0]) / (c[0] - b[0]));
+  const k = clamp((t - b[0]) / (c[0] - b[0]));
   return [1, 2, 3].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * k
     + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * k * k
     + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * k * k * k));
 }
 
-function kanatCiz() {
+function drawWing() {
   const t = document.createElement('canvas');
   t.width = t.height = 256;
   const c = t.getContext('2d');
-  const on = new Path2D('M4 118 C40 60 130 12 226 10 C252 12 250 40 236 66 C222 96 204 122 176 134 C120 146 50 140 4 128Z');
-  const arka = new Path2D('M4 122 C60 128 140 128 184 140 C208 158 204 190 184 206 C170 214 168 232 146 238 C110 246 70 226 44 194 C22 170 8 150 4 132Z');
-  const mavi = c.createRadialGradient(20, 124, 10, 40, 124, 210);
-  mavi.addColorStop(0, '#6fd0ff'); mavi.addColorStop(0.4, '#2f93f5');
-  mavi.addColorStop(0.75, '#1767dc'); mavi.addColorStop(1, '#0d3f9e');
-  for (const [yol, sx, sy, ox, oy] of [[arka, 0.82, 0.80, 4, 26], [on, 0.84, 0.82, 4, 24]]) {
-    c.fillStyle = '#14101a'; c.fill(yol);
-    c.save(); c.clip(yol); c.translate(ox * 0.4, oy); c.scale(sx, sy);
-    c.fillStyle = mavi; c.fill(yol); c.restore();
+  const front = new Path2D('M4 118 C40 60 130 12 226 10 C252 12 250 40 236 66 C222 96 204 122 176 134 C120 146 50 140 4 128Z');
+  const back = new Path2D('M4 122 C60 128 140 128 184 140 C208 158 204 190 184 206 C170 214 168 232 146 238 C110 246 70 226 44 194 C22 170 8 150 4 132Z');
+  const blue = c.createRadialGradient(20, 124, 10, 40, 124, 210);
+  blue.addColorStop(0, '#6fd0ff'); blue.addColorStop(0.4, '#2f93f5');
+  blue.addColorStop(0.75, '#1767dc'); blue.addColorStop(1, '#0d3f9e');
+  for (const [path, sx, sy, ox, oy] of [[back, 0.82, 0.80, 4, 26], [front, 0.84, 0.82, 4, 24]]) {
+    c.fillStyle = '#14101a'; c.fill(path);
+    c.save(); c.clip(path); c.translate(ox * 0.4, oy); c.scale(sx, sy);
+    c.fillStyle = blue; c.fill(path); c.restore();
   }
   c.strokeStyle = 'rgba(10,24,70,.6)'; c.lineWidth = 3;
   for (const [x, y] of [[210, 34], [214, 70], [184, 112], [168, 158], [158, 196], [112, 214]]) {
@@ -805,58 +805,58 @@ function kanatCiz() {
   return t;
 }
 
-// ---------------------------------------------------------------- sahne
+// ---------------------------------------------------------------- scene
 
-const tuval = document.getElementById('sahne');
-const gl = tuval.getContext('webgl2',
+const canvas = document.getElementById('scene');
+const gl = canvas.getContext('webgl2',
   { antialias: false, alpha: false, powerPreference: 'high-performance' });
-const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function program(vs, fs) {
   const p = gl.createProgram();
-  for (const [tur, kod] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-    const s = gl.createShader(tur);
-    gl.shaderSource(s, kod.replace(/\/\/.*/g, '')); gl.compileShader(s);
+  for (const [kind, code] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, code.replace(/\/\/.*/g, '')); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     gl.attachShader(p, s);
   }
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-  const yer = {};
+  const spot = {};
   for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
-    const ad = gl.getActiveUniform(p, i).name.replace('[0]', '');
-    yer[ad] = gl.getUniformLocation(p, ad);
+    const key = gl.getActiveUniform(p, i).name.replace('[0]', '');
+    spot[key] = gl.getUniformLocation(p, key);
   }
-  return { p, yer };
+  return { p, spot };
 }
 
-function tampon(veri, tur = gl.ARRAY_BUFFER, kullanim = gl.STATIC_DRAW) {
+function buffer(data, kind = gl.ARRAY_BUFFER, usage = gl.STATIC_DRAW) {
   const b = gl.createBuffer();
-  gl.bindBuffer(tur, b); gl.bufferData(tur, veri, kullanim);
+  gl.bindBuffer(kind, b); gl.bufferData(kind, data, usage);
   return b;
 }
-function nitelik(boylar, bolen = 0, ilk = 0) {
-  const adim = boylar.reduce((a, b) => a + b, 0) * 4;
+function attributes(sizes, divisor = 0, first = 0) {
+  const stage = sizes.reduce((a, b) => a + b, 0) * 4;
   let o = 0;
-  boylar.forEach((n, i) => {
-    gl.enableVertexAttribArray(ilk + i);
-    gl.vertexAttribPointer(ilk + i, n, gl.FLOAT, false, adim, o);
-    gl.vertexAttribDivisor(ilk + i, bolen);
+  sizes.forEach((n, i) => {
+    gl.enableVertexAttribArray(first + i);
+    gl.vertexAttribPointer(first + i, n, gl.FLOAT, false, stage, o);
+    gl.vertexAttribDivisor(first + i, divisor);
     o += n * 4;
   });
 }
-function doku(w, h, ic, bicim, tur, veri, suz = gl.NEAREST) {
+function makeTexture(w, h, internal, format, kind, data, filtering = gl.NEAREST) {
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
-  if (veri instanceof HTMLCanvasElement) gl.texImage2D(gl.TEXTURE_2D, 0, ic, bicim, tur, veri);
-  else gl.texImage2D(gl.TEXTURE_2D, 0, ic, w, h, 0, bicim, tur, veri);
-  for (const y of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, y, suz);
+  if (data instanceof HTMLCanvasElement) gl.texImage2D(gl.TEXTURE_2D, 0, internal, format, kind, data);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, kind, data);
+  for (const y of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, y, filtering);
   for (const y of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, y, gl.CLAMP_TO_EDGE);
   return t;
 }
-function izgara(nu, nv, iki) {
+function gridMesh(nu, nv, centered) {
   const v = [], i = [];
-  for (let b = 0; b <= nv; b++) for (let a = 0; a <= nu; a++) v.push(iki ? a / nu * 2 - 1 : a / nu, b / nv);
+  for (let b = 0; b <= nv; b++) for (let a = 0; a <= nu; a++) v.push(centered ? a / nu * 2 - 1 : a / nu, b / nv);
   for (let b = 0; b < nv; b++) for (let a = 0; a < nu; a++) {
     const k = b * (nu + 1) + a;
     i.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1);
@@ -864,41 +864,41 @@ function izgara(nu, nv, iki) {
   return { v: new Float32Array(v), i: new Uint32Array(i) };
 }
 
-const TOZ_SAYISI = 14000;
-const ISIK_YONU = birim([-0.50, 0.95, 0.85]);
+const DUST_COUNT = 14000;
+const LIGHT_DIR = unit([-0.50, 0.95, 0.85]);
 
-async function basla() {
+async function start() {
   await Promise.all([
     document.fonts.load('400 200px "Abril Fatface"', 'RÜYA'),
     document.fonts.load('400 12px "Fira Mono"', 'rüya')]).catch(() => {});
 
-  const buket = buketiKur();
+  const bouquet = buildBouquet();
   const prg = {
-    tac: program(TAC_VS, TAC_FS), tacG: program(TAC_VS, BOS_FS),
-    kagit: program(KAGIT_VS, KAGIT_FS), kagitG: program(KAGIT_VS, BOS_FS),
-    kati: program(KATI_VS, KATI_FS), katiG: program(KATI_VS, BOS_FS),
-    kanat: program(KANAT_VS, KANAT_FS), isim: program(ISIM_VS, ISIM_FS),
-    hucre: program(TAM_VS, HUCRE_FS), son: program(TAM_VS, SON_FS),
-    toz: program(TOZ_VS, TOZ_FS) };
+    petal: program(PETAL_VS, PETAL_FS), petalS: program(PETAL_VS, EMPTY_FS),
+    paper: program(PAPER_VS, PAPER_FS), paperS: program(PAPER_VS, EMPTY_FS),
+    solid: program(SOLID_VS, SOLID_FS), solidS: program(SOLID_VS, EMPTY_FS),
+    wing: program(WING_VS, WING_FS), nameplate: program(NAME_VS, NAME_FS),
+    cell: program(FULL_VS, CELL_FS), last: program(FULL_VS, FINAL_FS),
+    dust: program(DUST_VS, DUST_FS) };
 
-  const sekil = (kur) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); kur(); return v; };
-  const ty = izgara(8, 14, true), ky = izgara(210, 36, false);
-  const vaoTac = sekil(() => {
-    tampon(ty.v); nitelik([2]);
-    tampon(buket.tac); nitelik([4, 4, 4, 4], 1, 1);
-    tampon(ty.i, gl.ELEMENT_ARRAY_BUFFER);
+  const makeShape = (setup) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); setup(); return v; };
+  const ty = gridMesh(8, 14, true), ky = gridMesh(210, 36, false);
+  const vaoPetal = makeShape(() => {
+    buffer(ty.v); attributes([2]);
+    buffer(bouquet.petal); attributes([4, 4, 4, 4], 1, 1);
+    buffer(ty.i, gl.ELEMENT_ARRAY_BUFFER);
   });
-  const vaoKagit = sekil(() => { tampon(ky.v); nitelik([2]); tampon(ky.i, gl.ELEMENT_ARRAY_BUFFER); });
-  const vaoKati = sekil(() => {
-    tampon(new Float32Array(orgu.v)); nitelik([3, 3, 4, 4]);
-    tampon(new Uint32Array(orgu.i), gl.ELEMENT_ARRAY_BUFFER);
+  const vaoPaper = makeShape(() => { buffer(ky.v); attributes([2]); buffer(ky.i, gl.ELEMENT_ARRAY_BUFFER); });
+  const vaoSolid = makeShape(() => {
+    buffer(new Float32Array(mesh.v)); attributes([3, 3, 4, 4]);
+    buffer(new Uint32Array(mesh.i), gl.ELEMENT_ARRAY_BUFFER);
   });
-  const katiSayi = orgu.i.length, tacSayi = buket.tac.length / 16;
+  const solidCount = mesh.i.length, petalCount = bouquet.petal.length / 16;
 
   const kv = [];
-  for (const yan of [-1, 1]) {
+  for (const flip of [-1, 1]) {
     for (const [x, z] of [[0, 1], [1, 1], [0, 0], [1, 1], [1, 0], [0, 0]]) {
-      kv.push(x * 0.50, 0, (z - 0.5) * 0.74, x, 1 - z, yan);
+      kv.push(x * 0.50, 0, (z - 0.5) * 0.74, x, 1 - z, flip);
     }
   }
   for (let j = 0; j < 8; j++) for (let i = 0; i < 6; i++) {
@@ -908,578 +908,579 @@ async function basla() {
     };
     g(i, j); g(i + 1, j); g(i, j + 1); g(i + 1, j); g(i + 1, j + 1); g(i, j + 1);
   }
-  for (const yan of [-1, 1]) {
-    kv.push(0, 0.03, 0.22, 1, 0, 0, yan * 0.10, 0.10, 0.40, 1, 0, 0, yan * 0.13, 0.10, 0.38, 1, 0, 0);
+  for (const flip of [-1, 1]) {
+    kv.push(0, 0.03, 0.22, 1, 0, 0, flip * 0.10, 0.10, 0.40, 1, 0, 0, flip * 0.13, 0.10, 0.38, 1, 0, 0);
   }
-  const vaoKanat = sekil(() => { tampon(new Float32Array(kv)); nitelik([3, 3]); });
-  const kanatSayi = kv.length / 6;
+  const vaoWing = makeShape(() => { buffer(new Float32Array(kv)); attributes([3, 3]); });
+  const wingCount = kv.length / 6;
 
-  const tozVeri = new Float32Array(TOZ_SAYISI * 12).fill(-99);
-  let tozTampon;
-  const vaoToz = sekil(() => {
-    tozTampon = tampon(tozVeri, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); nitelik([4, 4, 4]);
+  const dustData = new Float32Array(DUST_COUNT * 12).fill(-99);
+  let dustBuffer;
+  const vaoDust = makeShape(() => {
+    dustBuffer = buffer(dustData, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attributes([4, 4, 4]);
   });
-  const vaoBos = gl.createVertexArray();
+  const vaoEmpty = gl.createVertexArray();
 
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-  const kanatDoku = doku(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, kanatCiz(), gl.LINEAR);
+  const wingMap = makeTexture(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, drawWing(), gl.LINEAR);
 
-  // A, R, Y harfleri tek dokuda, her biri kendi karesine tam oturur
-  const HK = 320, hc = document.createElement('canvas');
-  hc.width = HK * 4; hc.height = HK;
-  let noktaPayi = 1; // Ü, noktaları yüzünden diğer harflerden bu kadar uzun
+  // R, Ü, Y and A share one texture, each fills its own tile
+  const TILE = 320, hc = document.createElement('canvas');
+  hc.width = TILE * 4; hc.height = TILE;
+  let dotAllowance = 1; // how much taller Ü is because of its dots
   {
     const c = hc.getContext('2d');
-    c.fillStyle = '#000'; c.fillRect(0, 0, HK * 4, HK); c.fillStyle = '#fff';
+    c.fillStyle = '#000'; c.fillRect(0, 0, TILE * 4, TILE); c.fillStyle = '#fff';
     c.font = '400 200px "Abril Fatface", Georgia, serif';
-    const tepe = c.measureText('R').actualBoundingBoxAscent;
+    const capHeight = c.measureText('R').actualBoundingBoxAscent;
     [...'RÜYA'].forEach((h, i) => {
       const m = c.measureText(h);
       const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
       const y = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      if (h === 'Ü') noktaPayi = m.actualBoundingBoxAscent / tepe;
-      c.save(); c.translate(i * HK + 4, 4); c.scale((HK - 8) / w, (HK - 8) / y);
+      if (h === 'Ü') dotAllowance = m.actualBoundingBoxAscent / capHeight;
+      c.save(); c.translate(i * TILE + 4, 4); c.scale((TILE - 8) / w, (TILE - 8) / y);
       c.fillText(h, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent); c.restore();
     });
   }
-  const harfDoku = doku(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hc, gl.LINEAR);
+  const letterMap = makeTexture(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hc, gl.LINEAR);
 
-  const GB = 1024;
-  const golgeDoku = doku(GB, GB, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR);
+  const SHADOW_SIZE = 1024;
+  const shadowMap = makeTexture(SHADOW_SIZE, SHADOW_SIZE, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
-  const golgeCerceve = gl.createFramebuffer();
-  gl.bindFramebuffer(gl.FRAMEBUFFER, golgeCerceve);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, golgeDoku, 0);
+  const shadowFrame = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFrame);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowMap, 0);
   gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
-  const lv = bak(top3([0, 1.25, 0], ISIK_YONU, 6), [0, 1.25, 0]).m;
+  const lv = lookAt(addScaled([0, 1.25, 0], LIGHT_DIR, 6), [0, 1.25, 0]).m;
   const lp = [1 / 2.7, 0, 0, 0, 0, 1 / 2.7, 0, 0, 0, 0, -2 / 11, 0, 0, 0, -(0.5 + 11.5) / 11, 1];
-  const uLVP = carp(lp, lv);
+  const uLVP = multiply(lp, lv);
 
-  // ------------------------------------------------------------ yerleşim
+  // ------------------------------------------------------------ layout
 
   const panel = document.querySelector('.panel');
-  const kalite = { dpr: 3, kaba: 1, alt: [2, 3], adim: 0 };
-  const y = {}; // yerleşim: ekrana göre hesaplanan her şey
-  let hedefler = null;
-  function yerles() {
-    const w = innerWidth, h = innerHeight, dpr = min(devicePixelRatio || 1, kalite.dpr);
+  const quality = { dpr: 3, coarse: 1, lower: [2, 3], stage: 0 };
+  const y = {}; // layout: everything that depends on the screen
+  let targets = null;
+  function fitLayout() {
+    const w = innerWidth, h = innerHeight, dpr = min(devicePixelRatio || 1, quality.dpr);
     const W = round(w * dpr), H = round(h * dpr);
-    const kutu = panel.getBoundingClientRect();
-    const yatay = w / h >= 1.1;
-    if (tuval.width !== W || tuval.height !== H) { tuval.width = W; tuval.height = H; }
-    const hx = max(4, round(dpr * (yatay ? kis(h / 300, 1.7, 3) : 1.7) * kalite.kaba)), hy = round(hx * 1.62);
-    const kol = Math.ceil(W / hx), sat = Math.ceil(H / hy);
-    Object.assign(y, { w, h, dpr, W, H, yatay, hx, hy, kol, sat });
+    const box = panel.getBoundingClientRect();
+    const landscape = w / h >= 1.1;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const hx = max(4, round(dpr * (landscape ? clamp(h / 300, 1.7, 3) : 1.7) * quality.coarse)), hy = round(hx * 1.62);
+    const cols = Math.ceil(W / hx), rows = Math.ceil(H / hy);
+    Object.assign(y, { w, h, dpr, W, H, landscape, hx, hy, cols, rows });
 
-    // sahne bölgesi (css px), buket ölçeği
-    const altSinir = yatay ? h : kutu.top;
-    y.birim = yatay ? min(h * 0.90 / 4.45, w * 0.50 / 4.2) : min(w * 0.95 / 4.15, altSinir * 0.80 / 4.4);
+    // scene region (css px), bouquet scale
+    const bottomEdge = landscape ? h : box.top;
+    y.unit = landscape ? min(h * 0.90 / 4.45, w * 0.50 / 4.2) : min(w * 0.95 / 4.15, bottomEdge * 0.80 / 4.4);
     y.D = 10.5;
-    y.f = y.birim * 2 * y.D / h;
-    const altBosluk = yatay ? h * 0.03 : 4;
-    y.genisMerkez = [w / 2, altSinir - altBosluk - y.birim * 2.16];
-    y.yakinMerkez = [w * (yatay ? 0.54 : 0.5), altSinir * (yatay ? 0.50 : 0.52)];
-    const yb = 0.74 * min(w * (yatay ? 0.62 : 1), altSinir) / 1.25;
-    y.yakinD = y.D * y.birim / yb;
+    y.f = y.unit * 2 * y.D / h;
+    const bottomGap = landscape ? h * 0.03 : 4;
+    y.wideCenter = [w / 2, bottomEdge - bottomGap - y.unit * 2.16];
+    y.closeCenter = [w * (landscape ? 0.54 : 0.5), bottomEdge * (landscape ? 0.50 : 0.52)];
+    const yb = 0.74 * min(w * (landscape ? 0.62 : 1), bottomEdge) / 1.25;
+    y.closeD = y.D * y.unit / yb;
 
-    // kod panelinin arkası karanlık kalır
-    const p = yatay ? [-50, h - kutu.bottom - 50, kutu.right - 4, h - kutu.top - 14]
-      : [-50, -50, w + 50, h - kutu.top - 6];
+    // keep the area behind the code panel dark
+    const p = landscape ? [-50, h - box.bottom - 50, box.right - 4, h - box.top - 14]
+      : [-50, -50, w + 50, h - box.top - 6];
     y.panel = p.map(v => v * dpr);
-    y.yumusak = (yatay ? 130 : 26) * dpr;
+    y.soft = (landscape ? 130 : 26) * dpr;
 
-    giris.style.paddingTop = y.genisMerkez[1] + y.birim * 0.66 + 'px';
+    intro.style.paddingTop = y.wideCenter[1] + y.unit * 0.66 + 'px';
 
-    // RÜYA silüetinin kareleri (css px)
-    const ust = y.genisMerkez[1] - y.birim * 2.16;
-    if (yatay) {
-      const pay = max(18, w * 0.022), bosluk = w * 0.008;
-      const icK = w / 2 - y.birim * 1.24;
-      const en = (icK - pay - bosluk) / 2, boy = min(en * 1.72, (kutu.top - h * 0.055 - 6) / noktaPayi);
-      const t = h * 0.05 + boy * (noktaPayi - 1);
-      y.harfler = [['R', pay, t], ['Ü', pay + en + bosluk, t],
-        ['Y', w - pay - en * 2 - bosluk, t], ['A', w - pay - en, t]].map(([c, x, u]) => [c, x, u, en, boy]);
+    // tiles of the RÜYA silhouette (css px)
+    const upper = y.wideCenter[1] - y.unit * 2.16;
+    if (landscape) {
+      const margin = max(18, w * 0.022), gap = w * 0.008;
+      const innerEdge = w / 2 - y.unit * 1.24;
+      const breadth = (innerEdge - margin - gap) / 2, extent = min(breadth * 1.72, (box.top - h * 0.055 - 6) / dotAllowance);
+      const t = h * 0.05 + extent * (dotAllowance - 1);
+      y.letters = [['R', margin, t], ['Ü', margin + breadth + gap, t],
+        ['Y', w - margin - breadth * 2 - gap, t], ['A', w - margin - breadth, t]].map(([c, x, u]) => [c, x, u, breadth, extent]);
     } else {
-      const pay = w * 0.045, bosluk = w * 0.012, en = (w - pay * 2 - bosluk * 3) / 4;
-      const kenar = max(12, min(h * 0.035, ust * 0.25));
-      const boy = min(en * 1.9, (ust + y.birim * 0.52 - kenar) / noktaPayi);
-      const t = kenar + boy * (noktaPayi - 1);
-      y.harfler = [...'RÜYA'].map((c, i) => [c, pay + i * (en + bosluk), t, en, boy]);
+      const margin = w * 0.045, gap = w * 0.012, breadth = (w - margin * 2 - gap * 3) / 4;
+      const edge = max(12, min(h * 0.035, upper * 0.25));
+      const extent = min(breadth * 1.9, (upper + y.unit * 0.52 - edge) / dotAllowance);
+      const t = edge + extent * (dotAllowance - 1);
+      y.letters = [...'RÜYA'].map((c, i) => [c, margin + i * (breadth + gap), t, breadth, extent]);
     }
 
-    if (hedefler) {
-      gl.deleteTexture(hedefler.renk); gl.deleteTexture(hedefler.derin); gl.deleteTexture(hedefler.hucre);
-      gl.deleteFramebuffer(hedefler.sahne); gl.deleteFramebuffer(hedefler.hc); gl.deleteTexture(hedefler.yazi);
+    if (targets) {
+      gl.deleteTexture(targets.color); gl.deleteTexture(targets.depth); gl.deleteTexture(targets.cell);
+      gl.deleteFramebuffer(targets.scene); gl.deleteFramebuffer(targets.hc); gl.deleteTexture(targets.glyphs);
     }
-    const alt = kalite.alt, rw = kol * alt[0], rh = sat * alt[1];
-    const r = { alt, rw, rh };
-    r.renk = doku(rw, rh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    r.derin = doku(rw, rh, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
-    r.hucre = doku(kol, sat, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    r.sahne = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, r.sahne);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.renk, 0);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, r.derin, 0);
+    const lower = quality.lower, rw = cols * lower[0], rh = rows * lower[1];
+    const r = { lower, rw, rh };
+    r.color = makeTexture(rw, rh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    r.depth = makeTexture(rw, rh, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+    r.cell = makeTexture(cols, rows, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    r.scene = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, r.scene);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.color, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, r.depth, 0);
     r.hc = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, r.hc);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.hucre, 0);
-    r.yazi = yaziDokusu(hx, hy);
-    hedefler = r;
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.cell, 0);
+    r.glyphs = glyphAtlas(hx, hy);
+    targets = r;
   }
 
-  // Kelimelerin hücre boyunda çizilmiş hâli. Küçük ekranda 3x5 piksel harfler.
-  const PIKSEL = {
+  // The words drawn at cell size. Small cells use 3x5 pixel letters.
+  const PIXEL_FONT = {
     a: ['...', '##.', '.##', '#.#', '###'], r: ['...', '.##', '#..', '#..', '#..'],
     y: ['...', '#.#', '#.#', '.##', '##.'], l: ['##.', '.#.', '.#.', '.#.', '###'],
     o: ['...', '.#.', '#.#', '#.#', '.#.'], t: ['.#.', '###', '.#.', '.#.', '.##'],
     u: ['...', '#.#', '#.#', '#.#', '.##'], ü: ['#.#', '...', '#.#', '#.#', '.##'], s: ['...', '.##', '##.', '.##', '##.'],
     p: ['...', '##.', '#.#', '##.', '#..'], k: ['#..', '#.#', '##.', '##.', '#.#'],
     d: ['..#', '.##', '#.#', '#.#', '.##'], e: ['...', '.##', '#.#', '##.', '.##'],
-    b: ['#..', '##.', '#.#', '#.#', '##.'] };
-  function yaziDokusu(hx, hy) {
+    b: ['#..', '##.', '#.#', '#.#', '##.'], f: ['.##', '#..', '###', '#..', '#..'],
+    i: ['.#.', '...', '.#.', '.#.', '.#.'], n: ['...', '##.', '#.#', '#.#', '#.#'] };
+  function glyphAtlas(hx, hy) {
     const c = document.createElement('canvas');
-    c.width = hx * 8; c.height = hy * 8;
+    c.width = hx * 9; c.height = hy * 8;
     const x = c.getContext('2d');
     x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#fff';
-    const kat = max(1, floor(hx / 4));
+    const layer = max(1, floor(hx / 4));
     const net = hx < 6;
     if (!net) {
       x.font = `500 ${hy * 1.02}px "Fira Mono", monospace`;
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     }
-    KELIME.forEach((k, tur) => [...k].forEach((h, i) => {
+    WORDS.forEach((k, kind) => [...k].forEach((h, i) => {
       if (net) {
-        PIKSEL[h].forEach((s, b) => [...s].forEach((n, a) => {
-          if (n === '#') x.fillRect(i * hx + a * kat, tur * hy + (hy - 6 * kat >> 1) + b * kat, kat, kat);
+        PIXEL_FONT[h].forEach((s, b) => [...s].forEach((n, a) => {
+          if (n === '#') x.fillRect(i * hx + a * layer, kind * hy + (hy - 6 * layer >> 1) + b * layer, layer, layer);
         }));
         return;
       }
-      x.save(); x.beginPath(); x.rect(i * hx, tur * hy, hx, hy); x.clip();
-      x.fillText(h, i * hx + hx / 2, tur * hy + hy * 0.76); x.restore();
+      x.save(); x.beginPath(); x.rect(i * hx, kind * hy, hx, hy); x.clip();
+      x.fillText(h, i * hx + hx / 2, kind * hy + hy * 0.76); x.restore();
     }));
-    return doku(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    return makeTexture(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
   }
 
-  // ------------------------------------------------------------ toz
+  // ------------------------------------------------------------ dust
 
-  let tozSira = 0, tozYuklenen = 0;
-  function tozuYukle() {
-    gl.bindBuffer(gl.ARRAY_BUFFER, tozTampon);
-    const parca = (a, b) => b > a && gl.bufferSubData(
-      gl.ARRAY_BUFFER, a * 48, tozVeri, a * 12, (b - a) * 12);
-    if (tozSira >= tozYuklenen) parca(tozYuklenen, tozSira);
-    else { parca(tozYuklenen, TOZ_SAYISI); parca(0, tozSira); }
-    tozYuklenen = tozSira;
+  let dustNext = 0, dustSent = 0;
+  function uploadDust() {
+    gl.bindBuffer(gl.ARRAY_BUFFER, dustBuffer);
+    const pieces = (a, b) => b > a && gl.bufferSubData(
+      gl.ARRAY_BUFFER, a * 48, dustData, a * 12, (b - a) * 12);
+    if (dustNext >= dustSent) pieces(dustSent, dustNext);
+    else { pieces(dustSent, DUST_COUNT); pieces(0, dustNext); }
+    dustSent = dustNext;
   }
-  function tozEkle(p, v, omur, hedef, cek) {
-    tozVeri.set([...p, T, ...v, omur, ...hedef, cek], tozSira * 12);
-    tozSira = (tozSira + 1) % TOZ_SAYISI;
+  function addDust(p, v, life, target, pull) {
+    dustData.set([...p, T, ...v, life, ...target, pull], dustNext * 12);
+    dustNext = (dustNext + 1) % DUST_COUNT;
   }
-  function tozHedefi(t) {
+  function dustTarget(t) {
     const a = Math.random() * TAU;
     let r, h;
     if (t < 1.15) { r = 0.6 * sqrt(Math.random()); h = -0.75 + 0.7 * Math.random(); }
     else if (t < 2.35) {
-      const k = kis((t - 1.15) / 1.2 + 0.1 * Math.random());
+      const k = clamp((t - 1.15) / 1.2 + 0.1 * Math.random());
       r = 0.25 + 1.6 * k; h = 2.0 * k;
     } else {
-      const l = buket.lotus[floor(Math.random() * buket.lotus.length)];
-      const p = top3(l.yer, [arasi(-0.5, 0.5), arasi(-0.5, 0.5), arasi(-0.5, 0.5)]);
-      const c = cos(kam.yaw), s = sin(kam.yaw);
+      const l = bouquet.lotus[floor(Math.random() * bouquet.lotus.length)];
+      const p = addScaled(l.spot, [between(-0.5, 0.5), between(-0.5, 0.5), between(-0.5, 0.5)]);
+      const c = cos(cam.yaw), s = sin(cam.yaw);
       return [c * p[0] + s * p[2], p[1], c * p[2] - s * p[0]];
     }
     return [r * sin(a), h, r * cos(a)];
   }
-  function patla(p, n) {
+  function burst(p, n) {
     for (let k = 0; k < n; k++) {
-      const v = birim([Math.random() - 0.5, Math.random() - 0.4, Math.random() - 0.5]);
+      const v = unit([Math.random() - 0.5, Math.random() - 0.4, Math.random() - 0.5]);
       const h = 0.4 + 2.4 * Math.random();
-      tozEkle(p, [v[0] * h, v[1] * h, v[2] * h], 0.7 + 1.3 * Math.random(), [0, 0, 0], 0);
+      addDust(p, [v[0] * h, v[1] * h, v[2] * h], 0.7 + 1.3 * Math.random(), [0, 0, 0], 0);
     }
   }
 
-  // ------------------------------------------------------------ durum
+  // ------------------------------------------------------------ state
 
-  let T = 0, T0 = null, tozArtan = 0, sonEtkilesim = -99, evre = 'genis', evreBas = 0, ilkTur = true, seciliLotus = 0;
-  const kam = { yaw: -1.25, vyaw: 0, hedefYaw: -1.25, pitch: 0.29, vpitch: 0, kPitch: 0, kZoom: 1,
-    yakin: 0, vyakin: 0, mz: 1, vmz: 1, odak: [0, 2.3, 0.8] };
-  let kalkis = [0, 1.72, 1.2];
-  const kel = { p: kalkis, v: [1, 0.4, 0], ileri: birim([0.3, 1, 0]), cirp: 0, faz: 0, misafir: null };
+  let T = 0, T0 = null, dustLeft = 0, lastTouch = -99, phase = 'wide', phaseStart = 0, firstRound = true, chosenLotus = 0;
+  const cam = { yaw: -1.25, vyaw: 0, targetYaw: -1.25, pitch: 0.29, vpitch: 0, kPitch: 0, kZoom: 1,
+    close: 0, vclose: 0, mz: 1, vmz: 1, focus: [0, 2.3, 0.8] };
+  let takeoff = [0, 1.72, 1.2];
+  const fly = { p: takeoff, v: [1, 0.4, 0], forward: unit([0.3, 1, 0]), flap: 0, beat: 0, guest: null };
 
-  // kritik sönümlü yay
-  function yay(o, ad, hedef, sert, dt) {
-    const hiz = 'v' + ad;
-    const a = (hedef - o[ad]) * sert * sert - 2 * sert * o[hiz];
-    o[hiz] += a * dt; o[ad] += o[hiz] * dt;
+  // critically damped spring
+  function spring(o, key, target, stiff, dt) {
+    const velocity = 'v' + key;
+    const a = (target - o[key]) * stiff * stiff - 2 * stiff * o[velocity];
+    o[velocity] += a * dt; o[key] += o[velocity] * dt;
   }
 
-  function kamerayiYurut(dt, t) {
-    const bos = T - sonEtkilesim > 3.2;
-    if (!sakin && t > ACILIS.bitis && bos) {
-      const sure = evre === 'genis' ? (ilkTur ? 2.2 : 9.5) : 6.2;
-      if (evreBas === 0) evreBas = T;
-      if (T - evreBas > sure) {
-        evre = evre === 'genis' ? 'yakin' : 'genis';
-        evreBas = T; ilkTur = false;
-        if (evre === 'yakin') {
-          // öne gelmek üzere olan lotusu seç
-          let enAz = 1e9;
-          buket.lotus.forEach((l, i) => {
-            if (!l.yakin) return;
-            const d = (((-l.a - kam.hedefYaw - 0.5) % TAU) + TAU) % TAU;
-            if (d < enAz) { enAz = d; seciliLotus = i; }
+  function moveCamera(dt, t) {
+    const idle = T - lastTouch > 3.2;
+    if (!calm && t > TIMING.done && idle) {
+      const duration = phase === 'wide' ? (firstRound ? 2.2 : 9.5) : 6.2;
+      if (phaseStart === 0) phaseStart = T;
+      if (T - phaseStart > duration) {
+        phase = phase === 'wide' ? 'close' : 'wide';
+        phaseStart = T; firstRound = false;
+        if (phase === 'close') {
+          // pick the lotus that is about to face us
+          let least = 1e9;
+          bouquet.lotus.forEach((l, i) => {
+            if (!l.close) return;
+            const d = (((-l.a - cam.targetYaw - 0.5) % TAU) + TAU) % TAU;
+            if (d < least) { least = d; chosenLotus = i; }
           });
-          kam.hedefYaw += enAz + 0.5 - 0.10;
+          cam.targetYaw += least + 0.5 - 0.10;
         }
       }
     }
-    if (bos) {
-      const hiz = evre === 'genis' ? 0.56 : 0.045;
-      if (!sakin) kam.hedefYaw += hiz * dt;
-      kam.kPitch *= exp(-1.2 * dt);
-      kam.kZoom += (1 - kam.kZoom) * (1 - exp(-1.2 * dt));
+    if (idle) {
+      const velocity = phase === 'wide' ? 0.56 : 0.045;
+      if (!calm) cam.targetYaw += velocity * dt;
+      cam.kPitch *= exp(-1.2 * dt);
+      cam.kZoom += (1 - cam.kZoom) * (1 - exp(-1.2 * dt));
     }
-    const y1 = evre === 'yakin' ? 1 : 0;
-    yay(kam, 'yaw', kam.hedefYaw, 3.4, dt);
-    yay(kam, 'yakin', y1, 1.9, dt);
-    yay(kam, 'pitch', kis(ara(0.29, 0.50, y1) + kam.kPitch, -0.15, 1.35), 3, dt);
-    const l = buket.lotus[seciliLotus], c = cos(kam.yaw), s = sin(kam.yaw);
-    const o = top3(l.yer, l.eksen, 0.2);
+    const y1 = phase === 'close' ? 1 : 0;
+    spring(cam, 'yaw', cam.targetYaw, 3.4, dt);
+    spring(cam, 'close', y1, 1.9, dt);
+    spring(cam, 'pitch', clamp(lerp(0.29, 0.50, y1) + cam.kPitch, -0.15, 1.35), 3, dt);
+    const l = bouquet.lotus[chosenLotus], c = cos(cam.yaw), s = sin(cam.yaw);
+    const o = addScaled(l.spot, l.axis, 0.2);
     const h = [c * o[0] + s * o[2], o[1], c * o[2] - s * o[0]];
     const k = 1 - exp(-5 * dt);
-    kam.odak = kam.odak.map((v, i) => v + (h[i] - v) * k);
+    cam.focus = cam.focus.map((v, i) => v + (h[i] - v) * k);
   }
 
-  function kelebegiUcur(dt, t) {
-    let hedef, sert = 2.6, konuk = false;
-    const c = cos(kam.yaw), s = sin(kam.yaw);
+  function flyButterfly(dt, t) {
+    let target, stiff = 2.6, perched = false;
+    const c = cos(cam.yaw), s = sin(cam.yaw);
     if (T0 === null) {
-      hedef = [0.25 * sin(T * 0.9), 1.72 + 0.12 * sin(T * 1.7), 1.2];
+      target = [0.25 * sin(T * 0.9), 1.72 + 0.12 * sin(T * 1.7), 1.2];
     } else if (t < 5) {
-      hedef = ucusYolu(t);
-      if (y.yatay) {
-        // geniş ekranda önce isim harflerinin üstünden geçer
-        const g = 1 - yum(0.35, 1.05, t);
-        hedef[0] -= g * y.w / y.birim * (0.24 - 0.16 * t);
-        hedef[1] += g * 1.35;
+      target = flightPath(t);
+      if (y.landscape) {
+        // on wide screens it first flies over the name
+        const g = 1 - ease(0.35, 1.05, t);
+        target[0] -= g * y.w / y.unit * (0.24 - 0.16 * t);
+        target[1] += g * 1.35;
       }
-      // bekleme yerinden yola karış
-      const kat = yum(0, 0.45, t);
-      hedef = hedef.map((v, i) => ara(kalkis[i], v, kat));
-      sert = 0;
-    } else if (kel.misafir && T < kel.misafir.son) {
-      hedef = kel.misafir.p; sert = 4.5;
+      // blend from the waiting spot into the path
+      const layer = ease(0, 0.45, t);
+      target = target.map((v, i) => lerp(takeoff[i], v, layer));
+      stiff = 0;
+    } else if (fly.guest && T < fly.guest.last) {
+      target = fly.guest.p; stiff = 4.5;
     } else {
-      const u = T * 0.42, gen = evre === 'yakin' ? 1.5 : 1;
-      hedef = [2.05 * gen * sin(u + 0.8), 2.75 + 0.55 * sin(u * 1.7) + 0.12 * sin(T * 2.3),
+      const u = T * 0.42, spread = phase === 'close' ? 1.5 : 1;
+      target = [2.05 * spread * sin(u + 0.8), 2.75 + 0.55 * sin(u * 1.7) + 0.12 * sin(T * 2.3),
         1.5 * cos(u + 0.8) + 0.25];
-      // arada bir tepedeki lotusa konar
-      const dongu = (T * 0.055) % 1;
-      if (dongu > 0.62 && evre === 'genis') {
-        const q = top3(buket.lotus[0].yer, buket.lotus[0].eksen, 0.62);
-        hedef = [c * q[0] + s * q[2], q[1] + 0.05, c * q[2] - s * q[0] + 0.28];
-        sert = 3.4; konuk = true;
+      // now and then it lands on the top lotus
+      const cycle = (T * 0.055) % 1;
+      if (cycle > 0.62 && phase === 'wide') {
+        const q = addScaled(bouquet.lotus[0].spot, bouquet.lotus[0].axis, 0.62);
+        target = [c * q[0] + s * q[2], q[1] + 0.05, c * q[2] - s * q[0] + 0.28];
+        stiff = 3.4; perched = true;
       }
     }
-    const once = kel.p;
-    if (sert === 0) {
-      kel.p = hedef;
-      kel.v = dt > 0 ? fark(kel.p, once).map(v => v / dt) : kel.v;
+    const previous = fly.p;
+    if (stiff === 0) {
+      fly.p = target;
+      fly.v = dt > 0 ? subtract(fly.p, previous).map(v => v / dt) : fly.v;
     } else {
-      kel.v = kel.v.map((v, i) => v + ((hedef[i] - kel.p[i]) * sert * sert - 2 * sert * v) * dt);
-      kel.p = top3(kel.p, kel.v, dt);
+      fly.v = fly.v.map((v, i) => v + ((target[i] - fly.p[i]) * stiff * stiff - 2 * stiff * v) * dt);
+      fly.p = addScaled(fly.p, fly.v, dt);
     }
-    const hizi = hypot(...kel.v);
-    const istek = birim(top3([kel.v[0], kel.v[1] * 0.7, 0], [0.12 * sin(T), 0.55, 0]));
-    kel.ileri = birim(top3(kel.ileri, istek, kis(4 * dt * min(1, 0.25 + hizi))));
-    kel.faz += dt * (konuk && hizi < 0.5 ? 2.2 : 26);
-    const genis = konuk && hizi < 0.5 ? 0.42 : 0.72;
-    kel.cirp = 0.38 + genis * sin(kel.faz);
+    const pace = hypot(...fly.v);
+    const desired = unit(addScaled([fly.v[0], fly.v[1] * 0.7, 0], [0.12 * sin(T), 0.55, 0]));
+    fly.forward = unit(addScaled(fly.forward, desired, clamp(4 * dt * min(1, 0.25 + pace))));
+    fly.beat += dt * (perched && pace < 0.5 ? 2.2 : 26);
+    const wide = perched && pace < 0.5 ? 0.42 : 0.72;
+    fly.flap = 0.38 + wide * sin(fly.beat);
 
-    // toz
-    let oran = T0 === null ? 160 : t < 1 ? 1700 : t < 3.6 ? 4200 : t < 5 ? 500 : 90;
-    if (sakin) oran = 0;
-    tozArtan += oran * dt;
-    while (tozArtan >= 1) {
-      tozArtan--;
-      const kur = t < 3.8 && Math.random() < 0.68;
-      const v = kel.v.map(q => q * 0.16 + (Math.random() - 0.5) * 1.1);
+    // dust
+    let ratio = T0 === null ? 160 : t < 1 ? 1700 : t < 3.6 ? 4200 : t < 5 ? 500 : 90;
+    if (calm) ratio = 0;
+    dustLeft += ratio * dt;
+    while (dustLeft >= 1) {
+      dustLeft--;
+      const setup = t < 3.8 && Math.random() < 0.68;
+      const v = fly.v.map(q => q * 0.16 + (Math.random() - 0.5) * 1.1);
       const k = Math.random();
-      const p = kel.p.map((q, i) => q - kel.v[i] * dt * k + (Math.random() - 0.5) * 0.28);
-      tozEkle(p, [v[0], v[1] - 0.25, v[2]], kur ? 0.6 + 0.9 * Math.random() : 0.6 + 1.5 * Math.random(),
-        kur ? tozHedefi(t) : [0, 0, 0], kur ? 1 : 0);
+      const p = fly.p.map((q, i) => q - fly.v[i] * dt * k + (Math.random() - 0.5) * 0.28);
+      addDust(p, [v[0], v[1] - 0.25, v[2]], setup ? 0.6 + 0.9 * Math.random() : 0.6 + 1.5 * Math.random(),
+        setup ? dustTarget(t) : [0, 0, 0], setup ? 1 : 0);
     }
   }
 
-  // ------------------------------------------------------------ çizim
+  // ------------------------------------------------------------ drawing
 
-  function kur(p, u) {
+  function setup(p, u) {
     gl.useProgram(p.p);
-    for (const ad in u) {
-      const yer = p.yer[ad], v = u[ad];
-      if (!yer) continue;
-      if (typeof v === 'number') gl.uniform1f(yer, v);
-      else if (v.length === 16) gl.uniformMatrix4fv(yer, false, v);
-      else gl['uniform' + v.length + 'fv'](yer, v);
+    for (const key in u) {
+      const spot = p.spot[key], v = u[key];
+      if (!spot) continue;
+      if (typeof v === 'number') gl.uniform1f(spot, v);
+      else if (v.length === 16) gl.uniformMatrix4fv(spot, false, v);
+      else gl['uniform' + v.length + 'fv'](spot, v);
     }
   }
-  const dokuBagla = (n, t) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); };
+  const bindTextureAt = (n, t) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); };
 
-  function ciz(t) {
-    const k = kis(kam.yakin, 0, 1.02), oran = y.w / y.h;
-    const hedef = [0, 1, 2].map(i => ara([0, ara(1.28, 2.05, kis(kam.kZoom - 1)), 0][i], kam.odak[i], k));
-    const D = exp(ara(Math.log(y.D), Math.log(y.yakinD), k)) / kam.kZoom;
-    const mx = ara(y.genisMerkez[0], y.yakinMerkez[0], k), my = ara(y.genisMerkez[1], y.yakinMerkez[1], k);
-    const goz = top3(hedef, [0, sin(kam.pitch), cos(kam.pitch)], D);
-    const P = izdusum(y.f, oran, mx / y.w * 2 - 1, 1 - my / y.h * 2);
-    const uVP = carp(P, bak(goz, hedef).m);
+  function draw(t) {
+    const k = clamp(cam.close, 0, 1.02), ratio = y.w / y.h;
+    const target = [0, 1, 2].map(i => lerp([0, lerp(1.28, 2.05, clamp(cam.kZoom - 1)), 0][i], cam.focus[i], k));
+    const D = exp(lerp(Math.log(y.D), Math.log(y.closeD), k)) / cam.kZoom;
+    const mx = lerp(y.wideCenter[0], y.closeCenter[0], k), my = lerp(y.wideCenter[1], y.closeCenter[1], k);
+    const eye = addScaled(target, [0, sin(cam.pitch), cos(cam.pitch)], D);
+    const P = projection(y.f, ratio, mx / y.w * 2 - 1, 1 - my / y.h * 2);
+    const uVP = multiply(P, lookAt(eye, target).m);
 
-    const buyu = t < ACILIS.bag
-      ? 0.19 * yum(ACILIS.etek, ACILIS.bag, t)
-      : ara(0.19, 1, pow(kis((t - ACILIS.bag) / 1.1), 0.85));
-    const genel = { uT: t, uYaw: kam.yaw, uGoz: goz, uL: ISIK_YONU, uLVP, uBuyu: buyu,
-      uKose: yum(ACILIS.kose, ACILIS.kose + 0.5, t), uTaze: 1 - yum(2.2, 3.4, t) };
+    const grow = t < TIMING.tie
+      ? 0.19 * ease(TIMING.skirt, TIMING.tie, t)
+      : lerp(0.19, 1, pow(clamp((t - TIMING.tie) / 1.1), 0.85));
+    const shared = { uT: t, uYaw: cam.yaw, uEye: eye, uL: LIGHT_DIR, uLVP, uGrow: grow,
+      uCorners: ease(TIMING.corner, TIMING.corner + 0.5, t), uFresh: 1 - ease(2.2, 3.4, t) };
 
-    const nesneler = (tac, kagit, kati, vp) => {
-      const u = { ...genel, uVP: vp };
-      kur(kagit, u); gl.bindVertexArray(vaoKagit);
+    const objects = (petal, paper, solid, vp) => {
+      const u = { ...shared, uVP: vp };
+      setup(paper, u); gl.bindVertexArray(vaoPaper);
       gl.drawElementsInstanced(gl.TRIANGLES, ky.i.length, gl.UNSIGNED_INT, 0, 3);
-      kur(kati, u); gl.bindVertexArray(vaoKati);
-      gl.drawElements(gl.TRIANGLES, katiSayi, gl.UNSIGNED_INT, 0);
-      kur(tac, u); gl.bindVertexArray(vaoTac);
-      gl.drawElementsInstanced(gl.TRIANGLES, ty.i.length, gl.UNSIGNED_INT, 0, tacSayi);
+      setup(solid, u); gl.bindVertexArray(vaoSolid);
+      gl.drawElements(gl.TRIANGLES, solidCount, gl.UNSIGNED_INT, 0);
+      setup(petal, u); gl.bindVertexArray(vaoPetal);
+      gl.drawElementsInstanced(gl.TRIANGLES, ty.i.length, gl.UNSIGNED_INT, 0, petalCount);
     };
 
-    // 1. gölge
+    // 1. shadow
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
-    dokuBagla(0, null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, golgeCerceve);
-    gl.viewport(0, 0, GB, GB); gl.clear(gl.DEPTH_BUFFER_BIT);
-    nesneler(prg.tacG, prg.kagitG, prg.katiG, uLVP);
+    bindTextureAt(0, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFrame);
+    gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE); gl.clear(gl.DEPTH_BUFFER_BIT);
+    objects(prg.petalS, prg.paperS, prg.solidS, uLVP);
 
-    // 2. sahne
-    gl.bindFramebuffer(gl.FRAMEBUFFER, hedefler.sahne);
-    gl.viewport(0, 0, hedefler.rw, hedefler.rh);
+    // 2. scene
+    gl.bindFramebuffer(gl.FRAMEBUFFER, targets.scene);
+    gl.viewport(0, 0, targets.rw, targets.rh);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    dokuBagla(0, golgeDoku);
-    nesneler(prg.tac, prg.kagit, prg.kati, uVP);
+    bindTextureAt(0, shadowMap);
+    objects(prg.petal, prg.paper, prg.solid, uVP);
 
-    dokuBagla(0, kanatDoku);
-    const kameraya = birim(fark(goz, kel.p));
-    let ust = birim(top3(kameraya, [0.25 * sin(T * 0.7), 0.35, 0]));
-    const sag = birim(capraz(kel.ileri, ust));
-    ust = capraz(sag, kel.ileri);
-    kur(prg.kanat, { uVP, uYer: kel.p, uSag: sag, uUst: ust, uIleri: kel.ileri, uCirp: kel.cirp });
-    gl.bindVertexArray(vaoKanat); gl.drawArrays(gl.TRIANGLES, 0, kanatSayi);
+    bindTextureAt(0, wingMap);
+    const toCamera = unit(subtract(eye, fly.p));
+    let upper = unit(addScaled(toCamera, [0.25 * sin(T * 0.7), 0.35, 0]));
+    const side = unit(cross(fly.forward, upper));
+    upper = cross(side, fly.forward);
+    setup(prg.wing, { uVP, uSpot: fly.p, uSide: side, uLift: upper, uForward: fly.forward, uFlap: fly.flap });
+    gl.bindVertexArray(vaoWing); gl.drawArrays(gl.TRIANGLES, 0, wingCount);
 
-    // isim, geniş kameraya göre arkada asılı durur
-    const g = bak(top3([0, 1.28, 0], [0, sin(0.29), cos(0.29)], y.D), [0, 1.28, 0]);
-    const gGoz = top3([0, 1.28, 0], [0, sin(0.29), cos(0.29)], y.D), uz = y.D + 2.7;
-    const sx = y.genisMerkez[0] / y.w * 2 - 1, sy = 1 - y.genisMerkez[1] / y.h * 2;
-    const yerX = px => (px / y.w * 2 - 1 - sx) * uz * oran / y.f;
-    const yerY = py => (1 - py / y.h * 2 - sy) * uz / y.f;
-    const ks = [0, 1, 2, 3].map(r => uVP[r] * kel.p[0] + uVP[4 + r] * kel.p[1] + uVP[8 + r] * kel.p[2] + uVP[12 + r]);
-    dokuBagla(0, harfDoku);
-    gl.bindVertexArray(vaoBos);
-    y.harfler.forEach(([h, x, taban, en, duz], i) => {
-      const boy = h === 'Ü' ? duz * noktaPayi : duz, u = taban + duz - boy;
-      const o = top3(top3(top3(gGoz, g.z, -uz), g.x, yerX(x)), g.y, yerY(u + boy));
-      kur(prg.isim, { uVP, uT: t, uSira: i, uKose0: o,
-        uEn: g.x.map(v => v * (yerX(x + en) - yerX(x))), uBoy: g.y.map(v => v * (yerY(u) - yerY(u + boy))),
-        uKare: ['RÜYA'.indexOf(h) / 4, 1, 1 / 4, -1],
-        uKelebek: [(ks[0] / ks[3] * 0.5 + 0.5) * hedefler.rw, (ks[1] / ks[3] * 0.5 + 0.5) * hedefler.rh,
-          hedefler.rh * 0.13] });
+    // the name hangs behind, relative to the wide camera
+    const g = lookAt(addScaled([0, 1.28, 0], [0, sin(0.29), cos(0.29)], y.D), [0, 1.28, 0]);
+    const wideEye = addScaled([0, 1.28, 0], [0, sin(0.29), cos(0.29)], y.D), reach = y.D + 2.7;
+    const sx = y.wideCenter[0] / y.w * 2 - 1, sy = 1 - y.wideCenter[1] / y.h * 2;
+    const toX = px => (px / y.w * 2 - 1 - sx) * reach * ratio / y.f;
+    const toY = py => (1 - py / y.h * 2 - sy) * reach / y.f;
+    const ks = [0, 1, 2, 3].map(r => uVP[r] * fly.p[0] + uVP[4 + r] * fly.p[1] + uVP[8 + r] * fly.p[2] + uVP[12 + r]);
+    bindTextureAt(0, letterMap);
+    gl.bindVertexArray(vaoEmpty);
+    y.letters.forEach(([h, x, base, breadth, plain], i) => {
+      const extent = h === 'Ü' ? plain * dotAllowance : plain, u = base + plain - extent;
+      const o = addScaled(addScaled(addScaled(wideEye, g.z, -reach), g.x, toX(x)), g.y, toY(u + extent));
+      setup(prg.nameplate, { uVP, uT: t, uIndex: i, uOrigin: o,
+        uWide: g.x.map(v => v * (toX(x + breadth) - toX(x))), uTall: g.y.map(v => v * (toY(u) - toY(u + extent))),
+        uTile: ['RÜYA'.indexOf(h) / 4, 1, 1 / 4, -1],
+        uButterfly: [(ks[0] / ks[3] * 0.5 + 0.5) * targets.rw, (ks[1] / ks[3] * 0.5 + 0.5) * targets.rh,
+          targets.rh * 0.13] });
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
 
-    // 3. harf hücreleri
+    // 3. letter cells
     gl.disable(gl.DEPTH_TEST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, hedefler.hc);
-    gl.viewport(0, 0, y.kol, y.sat);
-    dokuBagla(0, hedefler.renk); dokuBagla(1, hedefler.derin);
-    kur(prg.hucre, { uYakUz: [YAKIN, UZAK] });
-    gl.uniform1i(prg.hucre.yer.uRenk, 0); gl.uniform1i(prg.hucre.yer.uDerin, 1);
-    gl.uniform2iv(prg.hucre.yer.uAlt, hedefler.alt);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, targets.hc);
+    gl.viewport(0, 0, y.cols, y.rows);
+    bindTextureAt(0, targets.color); bindTextureAt(1, targets.depth);
+    setup(prg.cell, { uNearFar: [NEAR, FAR] });
+    gl.uniform1i(prg.cell.spot.uColor, 0); gl.uniform1i(prg.cell.spot.uDepth, 1);
+    gl.uniform2iv(prg.cell.spot.uSamples, targets.lower);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 4. ekrana (yakın planda kod panelinin arkası daha geniş kararır)
-    const yumusak = y.yatay ? y.yumusak * ara(0.08, 1, kis(max(kam.yakin, (kam.kZoom - 1) * 2))) : y.yumusak;
+    // 4. to the screen (close-ups darken more behind the code panel)
+    const soft = y.landscape ? y.soft * lerp(0.08, 1, clamp(max(cam.close, (cam.kZoom - 1) * 2))) : y.soft;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, y.W, y.H);
-    dokuBagla(0, hedefler.hucre); dokuBagla(1, hedefler.yazi);
-    kur(prg.son, { uPanel: y.panel, uYumusak: yumusak });
-    gl.uniform1i(prg.son.yer.uHucreler, 0); gl.uniform1i(prg.son.yer.uYazi, 1);
-    gl.uniform2iv(prg.son.yer.uHucre, [y.hx, y.hy]);
-    gl.uniform1iv(prg.son.yer.uUzun, KELIME.map(q => max(1, q.length)));
+    bindTextureAt(0, targets.cell); bindTextureAt(1, targets.glyphs);
+    setup(prg.last, { uPanel: y.panel, uSoft: soft });
+    gl.uniform1i(prg.last.spot.uCells, 0); gl.uniform1i(prg.last.spot.uGlyphs, 1);
+    gl.uniform2iv(prg.last.spot.uCell, [y.hx, y.hy]);
+    gl.uniform1iv(prg.last.spot.uLengths, WORDS.map(q => max(1, q.length)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 5. toz
+    // 5. dust
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-    kur(prg.toz, { uVP, uT: T, uBoyut: max(1, y.dpr * 0.95), uPanel: y.panel, uYumusak: yumusak });
-    gl.bindVertexArray(vaoToz);
-    tozuYukle();
-    gl.drawArrays(gl.POINTS, 0, TOZ_SAYISI);
-    sonVP = uVP;
+    setup(prg.dust, { uVP, uT: T, uSize: max(1, y.dpr * 0.95), uPanel: y.panel, uSoft: soft });
+    gl.bindVertexArray(vaoDust);
+    uploadDust();
+    gl.drawArrays(gl.POINTS, 0, DUST_COUNT);
+    lastVP = uVP;
   }
-  let sonVP;
+  let lastVP;
 
-  // ------------------------------------------------------------ dokunma
+  // ------------------------------------------------------------ touch
 
-  const parmak = new Map();
-  let aralik = 0, gezinti = 0;
-  function dokunulanYer(px, py) {
-    // z = 1.7 düzlemindeki noktayı ikiye bölerek bul
-    const nx = px / y.w * 2 - 1, ny = 1 - py / y.h * 2, m = sonVP, z = 1.7;
+  const fingers = new Map();
+  let pinch = 0, travel = 0;
+  function touchPoint(px, py) {
+    // solve for the touched point on the plane z = 1.7
+    const nx = px / y.w * 2 - 1, ny = 1 - py / y.h * 2, m = lastVP, z = 1.7;
     const a = m[0] - nx * m[3], b = m[4] - nx * m[7], e = nx * (m[11] * z + m[15]) - m[8] * z - m[12];
     const c = m[1] - ny * m[3], d = m[5] - ny * m[7], f = ny * (m[11] * z + m[15]) - m[9] * z - m[13];
     const det = a * d - b * c;
     return [(e * d - b * f) / det, (a * f - e * c) / det, z];
   }
-  tuval.addEventListener('pointerdown', e => {
-    tuval.setPointerCapture(e.pointerId);
-    parmak.set(e.pointerId, [e.clientX, e.clientY]); gezinti = 0; aralik = 0;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, [e.clientX, e.clientY]); travel = 0; pinch = 0;
   });
-  tuval.addEventListener('pointermove', e => {
-    const o = parmak.get(e.pointerId);
+  canvas.addEventListener('pointermove', e => {
+    const o = fingers.get(e.pointerId);
     if (!o) return;
     const dx = e.clientX - o[0], dy = e.clientY - o[1];
-    parmak.set(e.pointerId, [e.clientX, e.clientY]);
-    gezinti += abs(dx) + abs(dy);
-    if (gezinti < 6) return;
-    sonEtkilesim = T;
-    if (evre === 'yakin') { evre = 'genis'; evreBas = T; }
-    if (parmak.size === 1) {
-      kam.hedefYaw += dx * 0.0075;
-      kam.kPitch = kis(kam.kPitch + dy * 0.005, -0.8, 1.0);
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    travel += abs(dx) + abs(dy);
+    if (travel < 6) return;
+    lastTouch = T;
+    if (phase === 'close') { phase = 'wide'; phaseStart = T; }
+    if (fingers.size === 1) {
+      cam.targetYaw += dx * 0.0075;
+      cam.kPitch = clamp(cam.kPitch + dy * 0.005, -0.8, 1.0);
     } else {
-      const [p, q] = [...parmak.values()], m = hypot(p[0] - q[0], p[1] - q[1]);
-      if (aralik) kam.kZoom = kis(kam.kZoom * m / aralik, 0.6, 3);
-      aralik = m;
+      const [p, q] = [...fingers.values()], m = hypot(p[0] - q[0], p[1] - q[1]);
+      if (pinch) cam.kZoom = clamp(cam.kZoom * m / pinch, 0.6, 3);
+      pinch = m;
     }
   });
-  const birak = e => {
-    if (!parmak.delete(e.pointerId)) return;
-    aralik = 0;
-    if (e.type === 'pointerup' && gezinti < 6 && sonVP) {
-      const p = dokunulanYer(e.clientX, e.clientY);
-      kel.misafir = { p, son: T + 2.6 };
-      patla(p, sakin ? 0 : 700);
+  const release = e => {
+    if (!fingers.delete(e.pointerId)) return;
+    pinch = 0;
+    if (e.type === 'pointerup' && travel < 6 && lastVP) {
+      const p = touchPoint(e.clientX, e.clientY);
+      fly.guest = { p, last: T + 2.6 };
+      burst(p, calm ? 0 : 700);
     }
   };
-  tuval.addEventListener('pointerup', birak);
-  tuval.addEventListener('pointercancel', birak);
-  tuval.addEventListener('wheel', e => {
-    e.preventDefault(); sonEtkilesim = T;
-    kam.kZoom = kis(kam.kZoom * exp(-e.deltaY * 0.0012), 0.6, 3);
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault(); lastTouch = T;
+    cam.kZoom = clamp(cam.kZoom * exp(-e.deltaY * 0.0012), 0.6, 3);
   }, { passive: false });
-  document.getElementById('bastan').addEventListener('click', () => {
-    T0 = T; kalkis = kel.p; evre = 'genis'; evreBas = 0; ilkTur = true; sonEtkilesim = -99;
-    Object.assign(kam, { yaw: -1.25, vyaw: 0, hedefYaw: -1.25, kPitch: 0, kZoom: 1, yakin: 0, vyakin: 0 });
-    kel.misafir = null;
+  document.getElementById('replay').addEventListener('click', () => {
+    T0 = T; takeoff = fly.p; phase = 'wide'; phaseStart = 0; firstRound = true; lastTouch = -99;
+    Object.assign(cam, { yaw: -1.25, vyaw: 0, targetYaw: -1.25, kPitch: 0, kZoom: 1, close: 0, vclose: 0 });
+    fly.guest = null;
   });
 
-  // ------------------------------------------------------------ döngü
+  // ------------------------------------------------------------ loop
 
-  function ac() {
+  function reveal() {
     if (T0 !== null) return;
-    T0 = T; kalkis = kel.p;
-    document.body.classList.add('acik');
+    T0 = T; takeoff = fly.p;
+    document.body.classList.add('opened');
   }
-  const giris = document.getElementById('giris');
-  giris.addEventListener('click', ac);
-  if (sakin) T = 30;
-  let once = performance.now(), boyutBekliyor = false;
-  yerles();
-  addEventListener('resize', () => { boyutBekliyor = true; });
-  tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); });
-  const yaz = kodYazici();
+  const intro = document.getElementById('intro');
+  intro.addEventListener('click', reveal);
+  if (calm) T = 30;
+  let previous = performance.now(), resizePending = false;
+  fitLayout();
+  addEventListener('resize', () => { resizePending = true; });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); });
+  const typeCode = codeTyper();
 
-  // Telefon zorlanırsa çözünürlüğü kademe kademe düşür.
-  let olcum = 0, sayac = 0;
-  function hiziOlc(dt) {
-    if (document.hidden || dt >= 0.05 || T < 1) { olcum = sayac = 0; return; }
-    olcum += dt;
-    if (++sayac < 80) return;
-    const ort = olcum / sayac;
-    olcum = sayac = 0;
-    if (ort < 0.027 || kalite.adim > 2) return;
-    Object.assign(kalite, [{ dpr: 2 }, { alt: [2, 2] }, { alt: [1, 2], kaba: 1.25 }][kalite.adim++]);
-    boyutBekliyor = true;
+  // If the phone struggles, lower the resolution step by step.
+  let elapsed = 0, frames = 0;
+  function measureSpeed(dt) {
+    if (document.hidden || dt >= 0.05 || T < 1) { elapsed = frames = 0; return; }
+    elapsed += dt;
+    if (++frames < 80) return;
+    const average = elapsed / frames;
+    elapsed = frames = 0;
+    if (average < 0.027 || quality.stage > 2) return;
+    Object.assign(quality, [{ dpr: 2 }, { lower: [2, 2] }, { lower: [1, 2], coarse: 1.25 }][quality.stage++]);
+    resizePending = true;
   }
-  (function kare(simdi) {
-    requestAnimationFrame(kare);
-    const dt = kis((simdi - once) / 1000, 0, 0.05);
-    once = simdi;
-    if (boyutBekliyor) { boyutBekliyor = false; yerles(); }
-    hiziOlc(dt);
+  (function frame(stamp) {
+    requestAnimationFrame(frame);
+    const dt = clamp((stamp - previous) / 1000, 0, 0.05);
+    previous = stamp;
+    if (resizePending) { resizePending = false; fitLayout(); }
+    measureSpeed(dt);
     T += dt;
-    const t = T0 === null ? 0 : (T - T0) * HIZ + (sakin ? 30 : 0);
-    const adim = max(1, Math.ceil(dt / 0.017));
-    for (let i = 0; i < adim; i++) kamerayiYurut(dt / adim, t);
-    kelebegiUcur(dt, t);
-    ciz(t);
-    if (T0 !== null) yaz(dt);
-  })(once);
+    const t = T0 === null ? 0 : (T - T0) * SPEED + (calm ? 30 : 0);
+    const stage = max(1, Math.ceil(dt / 0.017));
+    for (let i = 0; i < stage; i++) moveCamera(dt / stage, t);
+    flyButterfly(dt, t);
+    draw(t);
+    if (T0 !== null) typeCode(dt);
+  })(previous);
 }
 
-// ---------------------------------------------------------------- kod paneli
+// ---------------------------------------------------------------- code panel
 
-function kodYazici() {
-  const kutu = document.querySelector('.kod');
-  const satirlar = document.getElementById('kaynak').textContent.split('\n');
-  const RENK = /(\/\/.*)|('[^']*'|"[^"]*")|\b(const|let|function|return|for|of|in|if|else|while|new|float|vec2|vec3|vec4|void|uniform|flat|out)\b|(\b\d[\d.]*(?:e-?\d+)?\b|\.\d+)|([A-Za-zçğıöşüÇĞİÖŞÜ_$][\wçğıöşüÇĞİÖŞÜ$]*)(?=\()|([{}()[\];,.+\-*/<>=?:&|!`]+)/g;
-  const SINIF = ['y', 's', 'k', 'n', 'f', 'p'];
-  let no = satirlar.findIndex(s => s.startsWith('function lotusTaci')) - 1;
-  let parca = [], pi = 0, ci = 0, govde, dugum;
-  const imlec = document.createElement('b');
-  imlec.className = 'imlec';
+function codeTyper() {
+  const box = document.querySelector('.code');
+  const lines = document.getElementById('source').textContent.split('\n');
+  const TOKEN_RE = /(\/\/.*)|('[^']*'|"[^"]*")|\b(const|let|function|return|for|of|in|if|else|while|new|float|vec2|vec3|vec4|void|uniform|flat|out)\b|(\b\d[\d.]*(?:e-?\d+)?\b|\.\d+)|([\p{L}_$][\p{L}\w$]*)(?=\()|([{}()[\];,.+\-*/<>=?:&|!`]+)/gu;
+  const TOKEN_CLASS = ['y', 's', 'k', 'n', 'f', 'p'];
+  let no = lines.findIndex(s => s.startsWith('function lotusPetals')) - 1;
+  let pieces = [], pi = 0, ci = 0, lineBody, node;
+  const caret = document.createElement('b');
+  caret.className = 'caret';
 
-  function parcala(metin) {
-    const cikti = []; let son = 0;
-    for (const m of metin.matchAll(RENK)) {
-      if (m.index > son) cikti.push(['', metin.slice(son, m.index)]);
+  function tokenize(text) {
+    const result = []; let last = 0;
+    for (const m of text.matchAll(TOKEN_RE)) {
+      if (m.index > last) result.push(['', text.slice(last, m.index)]);
       const g = m.slice(1).findIndex(Boolean);
-      // yalnızca tanımlanan işlevler renklenir
-      const ad = SINIF[g] === 'f' && !/function $/.test(metin.slice(0, m.index)) ? '' : SINIF[g];
-      cikti.push([ad, m[0]]); son = m.index + m[0].length;
+      // only functions being defined get a color
+      const key = TOKEN_CLASS[g] === 'f' && !/function $/.test(text.slice(0, m.index)) ? '' : TOKEN_CLASS[g];
+      result.push([key, m[0]]); last = m.index + m[0].length;
     }
-    if (son < metin.length) cikti.push(['', metin.slice(son)]);
-    return cikti;
+    if (last < text.length) result.push(['', text.slice(last)]);
+    return result;
   }
-  function yeniSatir() {
-    do { no = (no + 1) % satirlar.length; } while (!satirlar[no].trim());
-    const ham = satirlar[no], girinti = ham.length - ham.trimStart().length;
-    const satir = document.createElement('div'), sayi = document.createElement('i');
-    satir.className = 'satir'; sayi.textContent = no + 1;
-    govde = document.createElement('span');
-    govde.style.paddingLeft = girinti + 4 + 'ch'; govde.style.textIndent = '-4ch';
-    satir.append(sayi, govde); kutu.append(satir);
-    if (kutu.childElementCount > 40) kutu.firstElementChild.remove();
-    parca = parcala(ham.trim()); pi = ci = 0; dugum = null;
+  function newLine() {
+    do { no = (no + 1) % lines.length; } while (!lines[no].trim());
+    const raw = lines[no], indent = raw.length - raw.trimStart().length;
+    const line = document.createElement('div'), lineNo = document.createElement('i');
+    line.className = 'line'; lineNo.textContent = no + 1;
+    lineBody = document.createElement('span');
+    lineBody.style.paddingLeft = indent + 4 + 'ch'; lineBody.style.textIndent = '-4ch';
+    line.append(lineNo, lineBody); box.append(line);
+    if (box.childElementCount > 40) box.firstElementChild.remove();
+    pieces = tokenize(raw.trim()); pi = ci = 0; node = null;
   }
-  function bas(adet) {
-    while (adet > 0) {
-      if (pi >= parca.length) yeniSatir();
-      const [sinif, metin] = parca[pi];
-      if (!dugum) {
-        dugum = document.createElement('span'); dugum.className = sinif; govde.append(dugum);
+  function begin(count) {
+    while (count > 0) {
+      if (pi >= pieces.length) newLine();
+      const [cls, text] = pieces[pi];
+      if (!node) {
+        node = document.createElement('span'); node.className = cls; lineBody.append(node);
       }
-      const n = min(adet, metin.length - ci);
-      dugum.append(metin.slice(ci, ci + n)); ci += n; adet -= n;
-      if (ci >= metin.length) { pi++; ci = 0; dugum = null; }
+      const n = min(count, text.length - ci);
+      node.append(text.slice(ci, ci + n)); ci += n; count -= n;
+      if (ci >= text.length) { pi++; ci = 0; node = null; }
     }
-    govde.append(imlec);
+    lineBody.append(caret);
   }
-  bas(900);
-  let borc = 0;
+  begin(900);
+  let debt = 0;
   return dt => {
-    if (sakin) return;
-    borc += dt * 95;
-    if (borc >= 1) { bas(floor(borc)); borc %= 1; }
+    if (calm) return;
+    debt += dt * 95;
+    if (debt >= 1) { begin(floor(debt)); debt %= 1; }
   };
 }
 
-if (gl) basla();
-else document.querySelector('.yok').hidden = false;
+if (gl) start();
+else document.querySelector('.fallback').hidden = false;
 </script>
 </body>
 </html>
