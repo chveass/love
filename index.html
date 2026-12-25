@@ -33,7 +33,6 @@ canvas:active{cursor:grabbing}
 .k{color:#e8647f}.n{color:#e7cf98}.f{color:#7fb4ee}.s{color:#c9b98f}.y{color:#7b7580}.p{color:#99949c}
 .imlec{display:inline-block;width:.55em;height:1.15em;margin-left:1px;background:#f1eeea;vertical-align:-.22em}
 .ust div{display:flex}
-#ses[hidden]{display:none}
 .panel{opacity:0;visibility:hidden;transition:opacity 1.2s .5s,visibility 0s .5s}
 .acik .panel{opacity:1;visibility:visible}
 #giris{position:absolute;inset:0;width:100%;border:0;background:none;color:#f1eeea;font:inherit;font-size:clamp(16px,1.15vw,20px);line-height:1.6;
@@ -63,7 +62,7 @@ canvas:active{cursor:grabbing}
 <button type="button" id="giris"><span>rüya, dokun</span><b class="imlec"></b></button>
 <p class="yok" hidden>Bu tarayıcı 3D sahneyi açamıyor. Chrome ya da Safari ile dene.</p>
 <section class="panel">
-  <div class="ust"><span>rüya için</span><div><button type="button" id="ses" hidden>sesi kapat</button><button type="button" id="bastan">baştan</button></div></div>
+  <div class="ust"><span>rüya için</span><div><button type="button" id="bastan">baştan</button></div></div>
   <div class="kod" aria-hidden="true"></div>
 </section>
 <script id="kaynak">
@@ -596,7 +595,7 @@ void main() {
 const ISIM_FS = ORTAK + `
 uniform sampler2D uHarf;
 uniform vec3 uKelebek;
-uniform float uSira, uNabiz;
+uniform float uSira;
 in vec2 vQ, vE;
 out vec4 renk;
 void main() {
@@ -609,7 +608,7 @@ void main() {
   c += vec3(.30, .13, .20) * exp(-pow((isilti - .5) * 13., 2.));
   float d = length((gl_FragCoord.xy - uKelebek.xy) / uKelebek.z);
   c += vec3(.14, .34, .62) * exp(-d * d * 2.4);
-  renk = vec4(c * ac * (1. + uNabiz), 7. / 15.);
+  renk = vec4(c * ac, 7. / 15.);
 }
 `;
 
@@ -1230,7 +1229,6 @@ async function basla() {
     const hedef = [0, 1, 2].map(i => ara([0, ara(1.28, 2.05, kis(kam.kZoom - 1)), 0][i], kam.odak[i], k));
     const D = exp(ara(Math.log(y.D), Math.log(y.yakinD), k)) / kam.kZoom;
     const mx = ara(y.genisMerkez[0], y.yakinMerkez[0], k), my = ara(y.genisMerkez[1], y.yakinMerkez[1], k);
-    const nabiz = muzik.nabiz();
     const goz = top3(hedef, [0, sin(kam.pitch), cos(kam.pitch)], D);
     const P = izdusum(y.f, oran, mx / y.w * 2 - 1, 1 - my / y.h * 2);
     const uVP = carp(P, bak(goz, hedef).m);
@@ -1285,7 +1283,7 @@ async function basla() {
     y.harfler.forEach(([h, x, taban, en, duz], i) => {
       const boy = h === 'Ü' ? duz * noktaPayi : duz, u = taban + duz - boy;
       const o = top3(top3(top3(gGoz, g.z, -uz), g.x, yerX(x)), g.y, yerY(u + boy));
-      kur(prg.isim, { uVP, uT: t, uSira: i, uNabiz: nabiz, uKose0: o,
+      kur(prg.isim, { uVP, uT: t, uSira: i, uKose0: o,
         uEn: g.x.map(v => v * (yerX(x + en) - yerX(x))), uBoy: g.y.map(v => v * (yerY(u) - yerY(u + boy))),
         uKare: ['RÜYA'.indexOf(h) / 4, 1, 1 / 4, -1],
         uKelebek: [(ks[0] / ks[3] * 0.5 + 0.5) * hedefler.rw, (ks[1] / ks[3] * 0.5 + 0.5) * hedefler.rh,
@@ -1385,10 +1383,8 @@ async function basla() {
     if (T0 !== null) return;
     T0 = T; kalkis = kel.p;
     document.body.classList.add('acik');
-    muzik.cal();
   }
   const giris = document.getElementById('giris');
-  const muzik = muzikKur();
   giris.addEventListener('click', ac);
   if (sakin) T = 30;
   let once = performance.now(), boyutBekliyor = false;
@@ -1423,127 +1419,6 @@ async function basla() {
     ciz(t);
     if (T0 !== null) yaz(dt);
   })(once);
-}
-
-// ---------------------------------------------------------------- müzik
-
-// Rüya için yazılmış küçük bir ninni: ses dosyası yok, her nota burada çalınır.
-const SES = 0.62;
-const VURUS = 60 / 66; // 66 bpm, dinlenen bir kalp
-const AKOR = [[57, 64, 67, 71], [53, 60, 64, 69], [48, 60, 62, 67], [55, 62, 64, 71]];
-const BAS = [33, 29, 36, 31];
-const EZGI = [
-  [[0, 76], [1.5, 79], [2.5, 83]], [[0.5, 81], [2, 79], [3, 76]],
-  [[0, 79], [1.5, 74], [3, 76]], [[0.5, 74], [2, 71], [3, 69]]];
-const hz = nota => 440 * pow(2, (nota - 69) / 12);
-
-function calgiKur(ctx, cikis) {
-  const kazanc = (v, nereye) => {
-    const g = ctx.createGain(); g.gain.value = v; g.connect(nereye); return g;
-  };
-  // geniş bir oda: sönen gürültüden yankı
-  const uzun = floor(ctx.sampleRate * 3.2), oda = ctx.createBuffer(2, uzun, ctx.sampleRate);
-  for (let k = 0; k < 2; k++) {
-    const d = oda.getChannelData(k);
-    for (let i = 0; i < uzun; i++) d[i] = (Math.random() * 2 - 1) * pow(1 - i / uzun, 2.8);
-  }
-  const yanki = ctx.createConvolver(); yanki.buffer = oda; yanki.connect(kazanc(0.55, cikis));
-  const gecikme = ctx.createDelay(2), geri = kazanc(0.38, gecikme);
-  gecikme.delayTime.value = VURUS * 0.75;
-  gecikme.connect(geri); gecikme.connect(yanki); gecikme.connect(kazanc(0.35, cikis));
-
-  function ses(tur, f, t, sure, guc, giris, nereye, incelt = 0) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = tur; o.frequency.value = f; o.detune.value = incelt;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(guc, t + giris);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-    o.connect(g); nereye.forEach(n => g.connect(n));
-    o.start(t); o.stop(t + sure + 0.05);
-    return o;
-  }
-  const yastik = ctx.createBiquadFilter();
-  yastik.type = 'lowpass'; yastik.frequency.value = 850; yastik.Q.value = 0.4;
-  yastik.connect(kazanc(0.8, cikis)); yastik.connect(yanki);
-
-  return function olcu(n, t) {
-    const k = n % 4, tur = floor(n / 4), bar = VURUS * 4;
-    yastik.frequency.linearRampToValueAtTime(700 + 420 * sin(n * 0.8), t + bar);
-    AKOR[k].forEach(p => [-7, 6].forEach(d =>
-      ses('sawtooth', hz(p), t, bar * 1.45, 0.030, 1.3, [yastik], d)));
-    // kalp: güm-güm
-    for (const b of [0, 2]) {
-      [[0, 0.34], [0.36, 0.20]].forEach(([kay, guc]) => {
-        const a = t + (b + kay) * VURUS;
-        const o = ses('triangle', 170, a, 0.42, guc, 0.010, [cikis]);
-        o.frequency.setValueAtTime(170, a);
-        o.frequency.exponentialRampToValueAtTime(46, a + 0.15);
-      });
-    }
-    if (n < 1) return;
-    ses('sine', hz(BAS[k]), t, 2.4, 0.22, 0.05, [cikis]);
-    ses('triangle', hz(BAS[k] + 12), t, 2.2, 0.11, 0.05, [cikis]);
-    ses('triangle', hz(BAS[k] + 12), t + VURUS * 2.5, 1.2, 0.07, 0.04, [cikis]);
-    EZGI[k].forEach(([b, p], i) => {
-      if (tur % 4 === 3 && i === 1) return; // arada nefes alır
-      const a = t + b * VURUS, f = hz(p + (tur % 2 && i === 2 ? 12 : 0));
-      ses('sine', f, a, 2.2, 0.105, 0.008, [cikis, gecikme, yanki]);
-      ses('sine', f * 2, a, 0.7, 0.026, 0.004, [gecikme, yanki]);
-    });
-  };
-}
-
-function muzikKur() {
-  const dugme = document.getElementById('ses');
-  const AC = window.AudioContext || window.webkitAudioContext;
-  let ctx, olcer, veri, kapali = false, seviye = 0, zemin = 0;
-
-  function cal() {
-    if (!AC || ctx) return;
-    ctx = new AC();
-    const t = ctx.currentTime + 0.08, ana = ctx.createGain();
-    const suzgec = ctx.createBiquadFilter(), sikistir = ctx.createDynamicsCompressor();
-    olcer = ctx.createAnalyser(); olcer.fftSize = 1024;
-    veri = new Uint8Array(olcer.frequencyBinCount);
-    // boğuk başlar, lotuslar açılırken o da açılır
-    suzgec.type = 'lowpass';
-    suzgec.frequency.setValueAtTime(350, t);
-    suzgec.frequency.exponentialRampToValueAtTime(14000, t + 6);
-    ana.gain.setValueAtTime(0.0001, t);
-    ana.gain.linearRampToValueAtTime(SES, t + 3);
-    suzgec.connect(olcer); olcer.connect(sikistir);
-    sikistir.connect(ana); ana.connect(ctx.destination);
-    const olcu = calgiKur(ctx, suzgec), bar = VURUS * 4;
-    let n = 0;
-    const ileri = () => {
-      if (ctx.state !== 'running') return;
-      while (t + n * bar < ctx.currentTime + 1.5) { olcu(n, max(t + n * bar, ctx.currentTime)); n++; }
-    };
-    setInterval(ileri, 250);
-    ctx.resume().then(ileri);
-    dugme.hidden = false;
-  }
-  dugme.addEventListener('click', () => {
-    kapali = !kapali;
-    if (kapali) ctx.suspend(); else ctx.resume();
-    dugme.textContent = kapali ? 'sesi aç' : 'sesi kapat';
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!ctx || kapali) return;
-    if (document.hidden) ctx.suspend(); else ctx.resume();
-  });
-
-  // Arkadaki isim kalp atışıyla hafifçe parlar.
-  function nabiz() {
-    if (!olcer || ctx.state !== 'running') return seviye *= 0.94;
-    olcer.getByteFrequencyData(veri);
-    const bas = (veri[1] + veri[2]) / 510;
-    zemin += (bas - zemin) * 0.02;
-    const vurus = kis((bas - zemin) * 4);
-    seviye += (vurus - seviye) * (vurus > seviye ? 0.4 : 0.07);
-    return seviye * 0.6;
-  }
-  return { cal, nabiz };
 }
 
 // ---------------------------------------------------------------- kod paneli
